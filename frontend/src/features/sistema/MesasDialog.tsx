@@ -43,9 +43,9 @@ export function MesasDialog({ onFechar }: { onFechar: () => void }) {
 
   return (
     <DialogAberto onFechar={onFechar}>
-      <DialogContent className="sm:max-w-3xl">
+      <DialogContent className="papel max-h-[90vh] overflow-y-auto rounded-sm sm:max-w-3xl">
         <DialogHeader>
-          <DialogTitle>💾 Salvar / Restaurar mesa</DialogTitle>
+          <DialogTitle className="text-2xl font-bold">Estante de campanhas</DialogTitle>
           <DialogDescription>Backup completo da campanha em um .zip (fichas, regras, cenas, memórias, tokens e combate).</DialogDescription>
         </DialogHeader>
         <div className="grid gap-6 sm:grid-cols-2">
@@ -55,7 +55,7 @@ export function MesasDialog({ onFechar }: { onFechar: () => void }) {
               {mesas.length === 0 && <p className="text-sm text-muted-foreground">Nenhuma mesa salva ainda.</p>}
               {mesas.map((m) => (
                 <button key={m.nome} onClick={() => { setSel(m.nome); setConfirmar(false); setExcluindo(false) }}
-                  className={cn('w-full rounded-lg border px-3 py-1.5 text-left text-sm hover:bg-muted', sel === m.nome && 'border-primary bg-muted')}>
+                  className={cn('w-full rounded-r-md border border-l-[0.6rem] border-l-(--carimbo) px-3 py-1.5 text-left text-sm hover:bg-muted', sel === m.nome && 'border-primary border-l-primary bg-muted')}>
                   <span className="block">
                     {m.nome}
                     {m.autosave && <span className="ml-2 rounded bg-primary/15 px-1.5 text-[10px] uppercase text-primary">autosave</span>}
@@ -109,13 +109,13 @@ export function MesasDialog({ onFechar }: { onFechar: () => void }) {
                 Mesa atual: <b>{mesa}</b>. O arquivo será <b>{mesa}_{nome.trim() || '…'}.zip</b>
               </p>
             ) : (
-              <p className="text-xs text-amber-300">
+              <p className="text-xs text-(--cor-acao)">
                 Dê um nome à mesa antes de salvar.{' '}
                 <button className="underline" onClick={() => abrir({ tipo: 'nome-mesa' })}>Nomear mesa</button>
               </p>
             )}
             <Input placeholder="Nome do backup" value={nome} onChange={(e) => setNome(e.target.value)} />
-            {existe && <p className="text-xs text-amber-300">Já existe um backup com esse nome — salvar vai sobrescrevê-lo.</p>}
+            {existe && <p className="text-xs text-(--cor-acao)">Já existe um backup com esse nome — salvar vai sobrescrevê-lo.</p>}
             <Button className="w-full" disabled={!mesa || !nome.trim() || salvar.isPending} onClick={() => salvar.mutate()}>
               {existe ? 'Sobrescrever' : 'Salvar'}
             </Button>

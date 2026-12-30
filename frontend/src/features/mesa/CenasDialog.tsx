@@ -35,20 +35,20 @@ export function CenasDialog({
 
   return (
     <Dialog open={aberto} onOpenChange={(o) => !o && onFechar()}>
-      <DialogContent className="sm:max-w-md">
+      <DialogContent className="papel rounded-sm sm:max-w-md">
         <DialogHeader>
           <DialogTitle>Cenas pré-cadastradas</DialogTitle>
           <DialogDescription>Reaproveite textos prontos, como a lista de itens de uma loja.</DialogDescription>
         </DialogHeader>
 
-        <div className="max-h-48 space-y-1 overflow-y-auto">
-          {cenas.length === 0 && <p className="text-sm text-muted-foreground">Nenhuma cena salva ainda.</p>}
+        <div className="grid max-h-60 grid-cols-2 gap-2 overflow-y-auto p-1">
+          {cenas.length === 0 && <p className="col-span-2 text-sm text-muted-foreground">Nenhuma cena salva ainda.</p>}
           {cenas.map((c) => (
             <button
               key={c}
               onClick={() => setSel(c)}
               className={cn(
-                'w-full rounded-lg border px-3 py-1.5 text-left text-sm hover:bg-muted',
+                'min-h-20 rounded-lg border-2 p-2 font-hand text-xl leading-6 break-words shadow-sm hover:bg-muted motion-safe:hover:-rotate-1',
                 sel === c && 'border-primary bg-muted',
               )}
             >

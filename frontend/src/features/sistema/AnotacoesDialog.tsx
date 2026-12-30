@@ -25,9 +25,9 @@ export function AnotacoesDialog({ onFechar }: { onFechar: () => void }) {
 
   return (
     <DialogAberto onFechar={fechar}>
-      <DialogContent className="flex h-[70vh] flex-col sm:max-w-2xl">
+      <DialogContent className="papel flex h-[70vh] flex-col rounded-sm sm:max-w-2xl">
         <DialogHeader>
-          <DialogTitle>📝 Anotações do mestre</DialogTitle>
+          <DialogTitle className="text-2xl font-bold">Caderno do mestre</DialogTitle>
           <DialogDescription>Lembretes só seus (ex.: fórmulas de acerto e defesa). Os jogadores não veem. Salvo ao fechar e junto com a mesa.</DialogDescription>
         </DialogHeader>
         <Textarea
@@ -35,7 +35,7 @@ export function AnotacoesDialog({ onFechar }: { onFechar: () => void }) {
           onChange={(e) => setTexto(e.target.value)}
           disabled={!data}
           autoFocus
-          className="min-h-0 flex-1 font-mono text-[13px]"
+          className="legivel min-h-0 flex-1"
         />
         <div>
           <Button disabled={!alterado || salvar.isPending} onClick={() => salvar.mutate()}>Salvar</Button>

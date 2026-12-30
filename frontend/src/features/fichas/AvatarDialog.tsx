@@ -22,15 +22,15 @@ export function AvatarDialog({ nome, onFechar }: { nome: string; onFechar: () =>
 
   return (
     <DialogAberto onFechar={onFechar}>
-      <DialogContent>
+      <DialogContent className="papel rounded-sm">
         <DialogHeader>
           <DialogTitle>Foto de {nome}</DialogTitle>
           <DialogDescription>Aparece no card do jogador e no modo mapa.</DialogDescription>
         </DialogHeader>
-        <div className="flex justify-center">
+        <div className="mx-auto -rotate-2 bg-[#f6f2e8] p-2 pb-7 shadow-md">
           {previa
-            ? <img src={previa} alt="Prévia" className="size-32 rounded-2xl object-cover ring-1 ring-border" />
-            : <Avatar nome={nome} v={j?.avatar_v ?? null} className="size-32 text-2xl" />}
+            ? <img src={previa} alt="Prévia" className="size-40 object-cover" />
+            : <Avatar nome={nome} v={j?.avatar_v ?? null} className="size-40 rounded-none text-3xl ring-0" />}
         </div>
         <input ref={input} type="file" accept={IMAGENS_ACEITAS} hidden onChange={(e) => setArquivo(e.target.files?.[0] ?? null)} />
         <Button variant="outline" onClick={() => input.current?.click()}>{arquivo ? arquivo.name : 'Escolher imagem…'}</Button>

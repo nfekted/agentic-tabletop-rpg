@@ -2,11 +2,12 @@ import { DialogAberto } from '@/components/DialogAberto'
 import { DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { useMemoria } from '@/hooks/queries'
+import { LISTA_SEPARADORES, SEPARADOR } from '@/lib/estilos'
 import { Carregando } from '@/components/Carregando'
 
 function Texto({ children }: { children: string }) {
   return (
-    <pre className="max-h-[55vh] overflow-y-auto whitespace-pre-wrap break-words rounded-lg bg-muted/50 p-3 font-sans text-sm">
+    <pre className="max-h-[55vh] overflow-y-auto whitespace-pre-wrap break-words pautado rounded-sm border px-3 font-sans text-base leading-7">
       {children || '(vazio)'}
     </pre>
   )
@@ -30,15 +31,15 @@ export function MemoriaDialog({ nome, onFechar }: { nome: string; onFechar: () =
   const { data: m } = useMemoria(nome)
   return (
     <DialogAberto onFechar={onFechar}>
-      <DialogContent className="sm:max-w-2xl">
-        <DialogHeader><DialogTitle>📖 Memória de {nome}</DialogTitle></DialogHeader>
+      <DialogContent className="papel grid-cols-[minmax(0,1fr)] rounded-sm sm:max-w-2xl">
+        <DialogHeader><DialogTitle className="text-2xl font-bold">Memória de {nome}</DialogTitle></DialogHeader>
         {!m ? <Carregando /> : (
           <Tabs defaultValue="mesa">
-            <TabsList>
-              <TabsTrigger value="mesa">Mesa</TabsTrigger>
-              <TabsTrigger value="cenas">Cenas ({m.cenas.length})</TabsTrigger>
-              <TabsTrigger value="rodadas">Rodadas ({m.rodadas.length})</TabsTrigger>
-              <TabsTrigger value="atual">Rodada atual</TabsTrigger>
+            <TabsList className={LISTA_SEPARADORES}>
+              <TabsTrigger value="mesa" className={SEPARADOR}>Mesa</TabsTrigger>
+              <TabsTrigger value="cenas" className={SEPARADOR}>Cenas ({m.cenas.length})</TabsTrigger>
+              <TabsTrigger value="rodadas" className={SEPARADOR}>Rodadas ({m.rodadas.length})</TabsTrigger>
+              <TabsTrigger value="atual" className={SEPARADOR}>Rodada atual</TabsTrigger>
             </TabsList>
             <TabsContent value="mesa"><Texto>{m.mesa}</Texto></TabsContent>
             <TabsContent value="cenas"><Lista itens={m.cenas} /></TabsContent>

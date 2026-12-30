@@ -10,9 +10,9 @@ export function DetalhesDialog({ nome, texto, onFechar }: { nome: string; texto:
   const achados = data ? acharDetalhes(data, texto) : []
   return (
     <DialogAberto onFechar={onFechar}>
-      <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-lg">
+      <DialogContent className="papel max-h-[90vh] overflow-y-auto rounded-sm sm:max-w-lg">
         <DialogHeader>
-          <DialogTitle>ℹ️ Detalhes citados por {nome}</DialogTitle>
+          <DialogTitle>Detalhes citados por {nome}</DialogTitle>
           <DialogDescription>Habilidades, poderes, passivas e itens (equipados ou na mochila) mencionados nesta fala.</DialogDescription>
         </DialogHeader>
         {!data ? <Carregando /> : achados.length === 0 ? (

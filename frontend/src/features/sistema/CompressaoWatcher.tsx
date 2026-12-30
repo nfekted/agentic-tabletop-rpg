@@ -37,9 +37,9 @@ export function CompressaoWatcher() {
   const nome = atual.agente
   return (
     <Dialog open onOpenChange={(o) => !o && !comprimir.isPending && proximo()}>
-      <DialogContent>
+      <DialogContent className="papel rounded-sm">
         <DialogHeader>
-          <DialogTitle>🧠 Mente sobrecarregada</DialogTitle>
+          <DialogTitle>Mente sobrecarregada</DialogTitle>
           <DialogDescription>
             {atual.memoria_util
               ? `${nome} está com muitas coisas na cabeça... a concentração cai, detalhes são esquecidos, regras deixam de ser seguidas. Está na hora de colocar a mente em ordem.`

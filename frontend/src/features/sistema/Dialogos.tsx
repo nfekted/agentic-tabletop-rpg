@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Loader2 } from 'lucide-react'
+import { Avatar } from '@/components/Avatar'
 import { Button } from '@/components/ui/button'
 import { DialogAberto } from '@/components/DialogAberto'
 import {
@@ -12,6 +13,7 @@ import { FichaForm } from '@/features/fichas/FichaEditor'
 import { useAcao, useAcaoMestre, useMesaAtual } from '@/hooks/queries'
 import { api } from '@/lib/api'
 import type { AcaoResposta, Ficha } from '@/lib/types'
+import { cn } from '@/lib/utils'
 
 export function NovoJogadorDialog({ onFechar }: { onFechar: () => void }) {
   const [nome, setNome] = useState('')
@@ -31,7 +33,7 @@ export function NovoJogadorDialog({ onFechar }: { onFechar: () => void }) {
   if (gerada)
     return (
       <DialogAberto onFechar={onFechar}>
-        <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-4xl">
+        <DialogContent className="papel max-h-[90vh] grid-cols-[minmax(0,1fr)] overflow-y-auto rounded-sm sm:max-w-4xl">
           <DialogHeader>
             <DialogTitle>Revisar personagem gerado</DialogTitle>
             <DialogDescription>Nada foi gravado ainda. Ajuste o que quiser e clique em “Criar personagem”.</DialogDescription>
@@ -51,7 +53,7 @@ export function NovoJogadorDialog({ onFechar }: { onFechar: () => void }) {
 
   return (
     <DialogAberto onFechar={onFechar}>
-      <DialogContent className={modo === 'ia' ? 'max-h-[90vh] overflow-y-auto sm:max-w-2xl' : undefined}>
+      <DialogContent className={cn('papel rounded-sm', modo === 'ia' && 'max-h-[90vh] overflow-y-auto sm:max-w-2xl')}>
         <DialogHeader>
           <DialogTitle>Adicionar jogador</DialogTitle>
           <DialogDescription>
@@ -65,9 +67,14 @@ export function NovoJogadorDialog({ onFechar }: { onFechar: () => void }) {
           <Button size="sm" variant={modo === 'ia' ? 'secondary' : 'outline'} onClick={() => setModo('ia')}>Pedir à IA</Button>
         </div>
         {modo === 'nome' ? (
-          <Input autoFocus placeholder="Nome do jogador" value={nome} onChange={(e) => setNome(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && enviar()} />
+          <div className="flex items-end gap-4">
+            <div className="-rotate-3 bg-[#f6f2e8] p-1 pb-3 shadow-md">
+              <Avatar nome={nome.trim() || '?'} v={null} className="size-20 rounded-none text-xl ring-0" />
+            </div>
+            <Input autoFocus className="flex-1" placeholder="Nome do jogador" value={nome} onChange={(e) => setNome(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && enviar()} />
+          </div>
         ) : (
-          <Textarea autoFocus className="max-h-[50vh] min-h-32 overflow-y-auto" value={descricao} disabled={gerar.isPending} onChange={(e) => setDescricao(e.target.value)}
+          <Textarea autoFocus className="legivel max-h-[50vh] min-h-32 overflow-y-auto" value={descricao} disabled={gerar.isPending} onChange={(e) => setDescricao(e.target.value)}
             placeholder="Ex.: policial veterano, cínico, bom de tiro, com medo de altura e uma filha que não vê há anos." />
         )}
         <DialogFooter>
@@ -97,7 +104,7 @@ export function NomeMesaDialog({ iniciar, onFechar }: { iniciar?: boolean; onFec
   })
   return (
     <DialogAberto onFechar={onFechar}>
-      <DialogContent>
+      <DialogContent className="papel rounded-sm">
         <DialogHeader>
           <DialogTitle>Nome da mesa</DialogTitle>
           <DialogDescription>
@@ -122,7 +129,7 @@ export function ExcluirJogadorDialog({ nome, onFechar }: { nome: string; onFecha
   )
   return (
     <DialogAberto onFechar={onFechar}>
-      <DialogContent>
+      <DialogContent className="papel rounded-sm">
         <DialogHeader>
           <DialogTitle>Excluir {nome}?</DialogTitle>
           <DialogDescription>
@@ -146,7 +153,7 @@ export function CancelarRodadaDialog({ onFechar }: { onFechar: () => void }) {
   const cancelar = useAcaoMestre(() => api.post<AcaoResposta>('/rodada/cancelar', { motivo }))
   return (
     <DialogAberto onFechar={onFechar}>
-      <DialogContent>
+      <DialogContent className="papel rounded-sm">
         <DialogHeader>
           <DialogTitle>Cancelar rodada</DialogTitle>
           <DialogDescription>

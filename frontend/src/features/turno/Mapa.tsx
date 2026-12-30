@@ -124,7 +124,7 @@ function Grade({ mapa, areas, obstaculos, grade, alvo, alvoLivre, editando, pend
   ]
   const camada = (i: number) => camadas.map((c) => c[i]).join(', ') || undefined
   return (
-    <div ref={setNodeRef} className={cn('max-h-[70vh] overflow-auto rounded-2xl border bg-card/40 p-2', editando && 'border-primary')}>
+    <div ref={setNodeRef} className={cn('moldura mx-auto max-h-[70vh] w-fit max-w-full overflow-auto bg-card p-2', editando && 'border-primary')}>
       <div
         ref={grade}
         className={cn('relative grid overflow-hidden', imagem ? COR_LINHAS[mapa.grade] : 'text-muted-foreground/15')}
@@ -406,7 +406,7 @@ export function Mapa({
   return (
     <section className="space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 className="font-semibold">🗺️ Mapa da cena{mapa && <span className="ml-2 text-xs font-normal text-muted-foreground">{mapa.largura} × {mapa.altura}</span>}</h2>
+        <h2 className="font-bold">Mapa da cena{mapa && <span className="ml-2 text-xs font-normal text-muted-foreground">{mapa.largura} × {mapa.altura}</span>}</h2>
         {mapa && (
           <div className="flex flex-wrap gap-1.5">
             <Button variant={editando ? 'default' : 'outline'} size="sm" onClick={() => (editando ? sairDaEdicao() : setEditando(true))}>
@@ -464,7 +464,7 @@ export function Mapa({
             onExcluirArea={onExcluirArea} onExcluirObstaculo={onExcluirObstaculo}>
             {noMapa.map((p) => (
               <Arrastavel key={p.id} p={p} desativado={editando} onClick={() => alternar(p)}
-                className={cn('z-10 flex items-center justify-center', grande(p) && 'p-1')}
+                className={cn('miniatura z-10 flex items-center justify-center', grande(p) && 'p-1')}
                 style={{ gridColumn: `${p.pos!.x + 1} / span ${p.tamanho.largura}`, gridRow: `${p.pos!.y + 1} / span ${p.tamanho.altura}` }}>
                 <Icone p={p} className={cn(
                   grande(p) ? 'size-full rounded-2xl text-3xl' : 'size-10 rounded-full',

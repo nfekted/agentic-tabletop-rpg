@@ -44,6 +44,7 @@
     --papel-sombra: #bba87c;
     --tinta: #33184f;
     --lapis: #52465c;
+    --primary-mesa: var(--primary);
     --carimbo: #8a1f45;
 
     /* marcas nas falas e na barra de contexto */

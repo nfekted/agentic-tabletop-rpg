@@ -9,6 +9,7 @@ import { Label } from '@/components/ui/label'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { useAcao, useFicha, useJogadores, usePadraoFicha } from '@/hooks/queries'
 import { api } from '@/lib/api'
+import { LISTA_SEPARADORES, SEPARADOR } from '@/lib/estilos'
 import type { Ficha, Itens } from '@/lib/types'
 import { CamposFixos, type Campo } from './CamposFixos'
 import { HabilidadesEditor } from './HabilidadesEditor'
@@ -29,8 +30,6 @@ const CAMPOS_PERSONALIDADE: Campo[] = [
   { chave: 'medos_gatilhos', rotulo: 'Medos/Gatilhos', dica: 'Fobias, traumas, o que tira o personagem do sério' },
   { chave: 'segredos_pessoais', rotulo: 'Segredos pessoais', dica: 'Informações confidenciais de background' },
 ]
-
-const SEPARADOR = 'h-auto flex-none rounded-b-none border border-b-0 border-border bg-muted px-3 py-1.5 data-active:bg-primary data-active:text-primary-foreground dark:data-active:bg-primary dark:data-active:text-primary-foreground data-active:hover:text-primary-foreground dark:data-active:hover:text-primary-foreground'
 
 // rascunho: ficha ainda não gravada (ex.: gerada pela IA); o rodapé vira "Voltar" / "Criar personagem"
 type Rascunho = { onCriar: (f: Ficha) => void; onVoltar: () => void; criando: boolean; bloqueado: boolean }
@@ -64,7 +63,7 @@ export function FichaForm({ inicial, nome, aba, onFechar, rascunho }: {
         <Input id="mods" value={f.modificadores} onChange={(e) => setF({ ...f, modificadores: e.target.value })} placeholder="Envenenado, +2 Força" />
       </div>
       <Tabs defaultValue={aba ?? 'base'}>
-        <TabsList className="w-full justify-start gap-1 overflow-x-auto rounded-none border-b bg-transparent p-0 group-data-horizontal/tabs:h-auto">
+        <TabsList className={LISTA_SEPARADORES}>
           <TabsTrigger value="base" className={SEPARADOR}>Base</TabsTrigger>
           <TabsTrigger value="status" className={SEPARADOR}>Status</TabsTrigger>
           <TabsTrigger value="geral" className={SEPARADOR}>Atributos e perícias</TabsTrigger>

@@ -2,7 +2,7 @@ import {
   DndContext, KeyboardSensor, PointerSensor, closestCenter, useSensor, useSensors, type DragEndEvent,
 } from '@dnd-kit/core'
 import {
-  SortableContext, arrayMove, sortableKeyboardCoordinates, useSortable, verticalListSortingStrategy,
+  SortableContext, arrayMove, sortableKeyboardCoordinates, useSortable, rectSortingStrategy,
 } from '@dnd-kit/sortable'
 import { CSS } from '@dnd-kit/utilities'
 import { Flame, GripVertical, Plus, X } from 'lucide-react'
@@ -17,20 +17,23 @@ function Item({ p, suaVez, travado, onRemover }: { p: Part; suaVez: boolean; tra
       ref={setNodeRef}
       style={{ transform: CSS.Transform.toString(transform), transition }}
       className={cn(
-        'flex items-center gap-2 rounded-xl border bg-card p-2 text-sm',
-        suaVez && 'border-primary ring-2 ring-primary/50',
+        'papel relative flex w-28 flex-col items-center gap-1 rounded-md p-1.5 text-sm',
+        suaVez && '-mt-2 mb-2 outline-3 outline-(--primary-mesa) outline-solid',
         isDragging && 'z-10 opacity-80 shadow-lg',
       )}
     >
+      <div className="flex w-full items-center justify-between">
       <button {...attributes} {...listeners} disabled={travado}
         className="cursor-grab touch-none text-muted-foreground enabled:hover:text-foreground disabled:opacity-30" aria-label="Arrastar para reordenar">
         <GripVertical className="size-4" />
       </button>
-      <span className="w-6 text-center font-semibold tabular-nums text-primary">{p.ordem}</span>
-      <Icone p={p} className="size-8" />
-      <span className="flex-1 truncate">{p.nome}</span>
-      {suaVez && <Flame className="size-4 text-primary" />}
+      <span className="flex items-center gap-0.5 font-heading text-lg leading-none font-bold tabular-nums">
+        {suaVez && <Flame className="size-4 text-(--carimbo)" />}{p.ordem}
+      </span>
       <Button variant="ghost" size="icon-xs" disabled={travado} onClick={onRemover} aria-label="Tirar da fila"><X /></Button>
+      </div>
+      <Icone p={p} className="size-16" />
+      <span className="w-full truncate text-center font-hand text-xl leading-6" title={p.nome}>{p.nome}</span>
     </li>
   )
 }
@@ -58,12 +61,12 @@ export function FilaIniciativa({
   }
 
   return (
-    <section className="space-y-3 rounded-2xl border bg-card p-4">
-      <h2 className="font-semibold">⚔️ Ordem de iniciativa</h2>
+    <section className="space-y-2">
+      <h2 className="font-bold">Ordem de iniciativa</h2>
       {fila.length === 0 && <p className="text-sm text-muted-foreground">Adicione participantes à fila abaixo.</p>}
       <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={aoSoltar}>
-        <SortableContext items={ids} strategy={verticalListSortingStrategy}>
-          <ol className="space-y-1.5">
+        <SortableContext items={ids} strategy={rectSortingStrategy}>
+          <ol className="flex flex-wrap gap-2 pt-2">
             {fila.map((p) => (
               <Item key={p.id} p={p} travado={emAndamento} suaVez={emAndamento && p.ordem === ordemAtual}
                 onRemover={() => onSalvar(ids.filter((i) => i !== p.id))} />
@@ -73,7 +76,7 @@ export function FilaIniciativa({
       </DndContext>
       {emAndamento && <p className="text-xs text-muted-foreground">A ordem fica travada durante o combate.</p>}
       {semOrdem.length > 0 && (
-        <div className="space-y-1.5 border-t pt-3">
+        <div className="flex flex-wrap items-center gap-2">
           <p className="text-xs text-muted-foreground">Sem ordem (clique para entrar no fim da fila)</p>
           <div className="flex flex-wrap gap-1.5">
             {semOrdem.map((p) => (

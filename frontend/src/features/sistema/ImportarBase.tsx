@@ -38,7 +38,7 @@ export function ImportarBase({ onCancelar, onFeito }: { onCancelar: () => void; 
         Cenas, memórias, rodadas e combate não são trazidos.
       </p>
       <select value={backup} onChange={(e) => setBackup(e.target.value)} aria-label="Backup de origem"
-        className="h-8 w-full rounded-lg border bg-background px-2 text-sm">
+        className="h-8 w-full rounded-lg border bg-transparent px-2 text-sm">
         <option value="">Escolha o backup de origem…</option>
         {mesas.map((m) => <option key={m.nome} value={m.nome}>{m.nome}{m.autosave ? ' (autosave)' : ''}</option>)}
       </select>

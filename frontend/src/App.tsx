@@ -51,7 +51,7 @@ export default function App() {
   return (
     <UiContext.Provider value={ctx}>
       <Sidebar />
-      <div className="min-h-screen pb-20 md:pb-0 md:pl-16">
+      <div className="min-h-screen pb-20 md:pb-0 md:pl-[4.75rem]">
         <Cabecalho />
         <main className="mx-auto max-w-[1800px] p-4 md:p-6">
           {view === 'mesa' && <Mesa />}

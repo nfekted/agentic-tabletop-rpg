@@ -52,9 +52,9 @@ export function EncerrarMesa({ onFechar }: { onFechar: () => void }) {
 
   return (
     <DialogAberto onFechar={() => !rodando && onFechar()}>
-      <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-3xl">
+      <DialogContent className="papel max-h-[90vh] overflow-y-auto rounded-sm sm:max-w-3xl">
         <DialogHeader>
-          <DialogTitle>🏁 Encerrar mesa</DialogTitle>
+          <DialogTitle className="text-2xl font-bold">Encerrar mesa</DialogTitle>
           <DialogDescription>
             Para cada personagem vivo, as rodadas viram cena e as cenas entram no histórico (mesa.txt).
             A mesa não é apagada; para começar outra, use depois “Importar base”.
@@ -63,7 +63,7 @@ export function EncerrarMesa({ onFechar }: { onFechar: () => void }) {
 
         {!resumos ? (
           <div className="space-y-3 text-sm">
-            {rodadaAtiva && <p className="text-amber-300">Há uma rodada em andamento. Encerre-a antes de encerrar a mesa.</p>}
+            {rodadaAtiva && <p className="text-(--cor-acao)">Há uma rodada em andamento. Encerre-a antes de encerrar a mesa.</p>}
             <label className="flex items-start gap-2">
               <input type="checkbox" className="mt-1" checked={gerar} disabled={rodando} onChange={(e) => setGerar(e.target.checked)} />
               <span>
@@ -98,7 +98,7 @@ export function EncerrarMesa({ onFechar }: { onFechar: () => void }) {
             {Object.entries(resumos).map(([nome, texto]) => (
               <div key={nome} className="space-y-1.5">
                 <Label htmlFor={`resumo-${nome}`}>{nome}</Label>
-                <Textarea id={`resumo-${nome}`} value={texto} className="min-h-28"
+                <Textarea id={`resumo-${nome}`} value={texto} className="legivel min-h-28"
                   placeholder="Sem histórico para resumir; escreva à mão ou deixe em branco."
                   onChange={(e) => setResumos({ ...resumos, [nome]: e.target.value })} />
               </div>

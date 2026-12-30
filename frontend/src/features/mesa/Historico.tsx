@@ -23,7 +23,11 @@ export function Historico() {
   const podeDesfazer = !!s?.pode_desfazer && !filaOcupada(fila) && !desfazer.isPending
   const reverter = () => desfazer.mutate(undefined, { onSuccess: (r) => { if (r.texto) setTextoMestre(r.texto) } })
 
-  useEffect(() => { fim.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }) }, [linhas.length])
+  // rola só o diário: scrollIntoView rolava a página inteira junto
+  useEffect(() => {
+    const caixa = fim.current?.parentElement
+    caixa?.scrollTo({ top: caixa.scrollHeight, behavior: 'smooth' })
+  }, [linhas.length])
 
   return (
     <section className="papel flex h-full max-h-[32rem] min-h-64 flex-col rounded-sm border-l-[0.8rem] border-l-(--carimbo)">

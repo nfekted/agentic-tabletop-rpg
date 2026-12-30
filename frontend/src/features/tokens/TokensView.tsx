@@ -7,6 +7,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { Textarea } from '@/components/ui/textarea'
 import { useAcao, usePadraoFicha, useTokens } from '@/hooks/queries'
 import { api, tokenImagemUrl } from '@/lib/api'
+import { LISTA_SEPARADORES, SEPARADOR } from '@/lib/estilos'
 import type { FichaToken, TokenCategoria } from '@/lib/types'
 import { AtributosValores, AvisoSemPadrao, StatusValores } from '@/features/fichas/ValoresPadrao'
 import { Carregando } from '@/components/Carregando'
@@ -47,13 +48,13 @@ function Editor({ categoria, arquivo, temImagem }: { categoria: string; arquivo:
   const removerImg = useAcao(() => api.del(`${url}/imagem`), [['tokens']], 'Imagem removida.')
 
   return (
-    <div className="flex flex-1 flex-col gap-3">
+    <div className="papel flex flex-1 flex-col gap-3 self-start rounded-sm p-4 sm:p-6">
       <div className="flex items-center gap-3">
         {temImagem
-          ? <img src={tokenImagemUrl(categoria, arquivo, bust)} alt="" className="size-20 rounded-xl object-cover ring-1 ring-border" />
-          : <div className="flex size-20 items-center justify-center rounded-xl bg-muted text-muted-foreground"><Skull /></div>}
+          ? <img src={tokenImagemUrl(categoria, arquivo, bust)} alt="" className="size-28 rounded-md object-cover ring-1 ring-border" />
+          : <div className="flex size-28 items-center justify-center rounded-md bg-muted text-muted-foreground"><Skull /></div>}
         <div className="space-y-1.5">
-          <p className="font-medium">{semTxt(arquivo)}</p>
+          <p className="font-heading text-2xl font-bold">{semTxt(arquivo)}</p>
           <input ref={input} type="file" accept={IMAGENS_ACEITAS} hidden
             onChange={(e) => { const f = e.target.files?.[0]; if (f) enviarImg.mutate(f); e.target.value = '' }} />
           <div className="flex gap-1.5">
@@ -63,7 +64,7 @@ function Editor({ categoria, arquivo, temImagem }: { categoria: string; arquivo:
         </div>
       </div>
       <Textarea value={texto ?? data?.conteudo ?? ''} onChange={(e) => setTexto(e.target.value)} rows={14}
-        className="min-h-60 flex-1 font-mono text-[13px]" disabled={!data} placeholder="Anotações, ficha ou prompt pronto para copiar…" />
+        className="legivel min-h-60 flex-1" disabled={!data} placeholder="Anotações, ficha ou prompt pronto para copiar…" />
       {comFicha && (padrao && !padrao.configurado ? <AvisoSemPadrao /> : f && (
         <div className="grid gap-3 md:grid-cols-2">
           <section className="space-y-2 rounded-xl border p-3">
@@ -88,14 +89,14 @@ function Categoria({ id, cat }: { id: string; cat: TokenCategoria }) {
   const criar = useAcao(() => api.post<{ arquivo: string }>(`/tokens/${id}`, { nome: novo }), [['tokens']], 'Token criado.')
 
   return (
-    <div className="grid gap-4 md:grid-cols-[16rem_1fr]">
+    <div className="grid gap-5 md:grid-cols-[18rem_1fr] xl:grid-cols-[26rem_1fr]">
       <div className="space-y-2">
-        <div className="max-h-72 space-y-1 overflow-y-auto md:max-h-[60vh]">
+        <div className="grid max-h-72 grid-cols-2 content-start gap-3 overflow-y-auto p-1 md:max-h-[70vh] xl:grid-cols-3">
           {cat.arquivos.map((a) => (
             <button key={a.arquivo} onClick={() => setSel(a.arquivo)}
-              className={cn('flex w-full items-center gap-2 rounded-lg border p-1.5 text-left text-sm hover:bg-muted', atual?.arquivo === a.arquivo && 'border-primary bg-muted')}>
-              <TokenThumb categoria={id} arquivo={a.arquivo} tem={a.tem_imagem} className="size-8" />
-              <span className="truncate">{semTxt(a.arquivo)}</span>
+              className={cn('flex flex-col items-center gap-1 rounded-lg border-2 bg-card p-1.5 text-sm transition-transform motion-safe:hover:-translate-y-0.5', atual?.arquivo === a.arquivo && 'border-primary')}>
+              <TokenThumb categoria={id} arquivo={a.arquivo} tem={a.tem_imagem} className="aspect-square size-auto w-full" />
+              <span className="w-full truncate text-center font-heading">{semTxt(a.arquivo)}</span>
             </button>
           ))}
         </div>
@@ -120,11 +121,11 @@ export function TokensView() {
   return (
     <div className="space-y-4">
       <div>
-        <h1 className="text-xl font-semibold">👾 Inimigos, NPCs e Itens</h1>
-        <p className="text-sm text-muted-foreground">Anotações e imagens reutilizáveis. No modo mapa entram como cópias isoladas.</p>
+        <h1 className="text-2xl font-bold">Bestiário</h1>
+        <p className="text-sm text-muted-foreground">Inimigos, NPCs e itens: anotações e imagens reutilizáveis. No modo mapa entram como cópias isoladas.</p>
       </div>
       <Tabs defaultValue={ids[0]}>
-        <TabsList>{ids.map((id) => <TabsTrigger key={id} value={id}>{data[id].rotulo} ({data[id].arquivos.length})</TabsTrigger>)}</TabsList>
+        <TabsList className={LISTA_SEPARADORES}>{ids.map((id) => <TabsTrigger key={id} value={id} className={SEPARADOR}>{data[id].rotulo} ({data[id].arquivos.length})</TabsTrigger>)}</TabsList>
         {ids.map((id) => <TabsContent key={id} value={id} className="pt-2"><Categoria id={id} cat={data[id]} /></TabsContent>)}
       </Tabs>
     </div>

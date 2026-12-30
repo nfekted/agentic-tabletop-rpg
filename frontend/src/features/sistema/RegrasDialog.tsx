@@ -20,7 +20,7 @@ function Editor({ arquivo, ativa, base }: { arquivo: string; ativa: boolean; bas
 
   return (
     <div className="flex min-h-0 flex-1 flex-col gap-2">
-      <Textarea value={atual} onChange={(e) => setTexto(e.target.value)} className="min-h-64 flex-1 font-mono text-[13px]" disabled={!data} />
+      <Textarea value={atual} onChange={(e) => setTexto(e.target.value)} className="legivel min-h-64 flex-1" disabled={!data} />
       <div className="flex flex-wrap gap-2">
         <Button disabled={salvar.isPending || texto === null} onClick={() => salvar.mutate()}>Salvar</Button>
         {!base && (
@@ -49,9 +49,9 @@ export function RegrasDialog({ onFechar }: { onFechar: () => void }) {
 
   return (
     <DialogAberto onFechar={onFechar}>
-      <DialogContent className="flex h-[80vh] flex-col sm:max-w-3xl">
+      <DialogContent className="papel flex h-[80vh] flex-col rounded-sm sm:max-w-4xl">
         <DialogHeader>
-          <DialogTitle>📜 Conjuntos de regras</DialogTitle>
+          <DialogTitle className="text-2xl font-bold">Livro de regras</DialogTitle>
           <DialogDescription>A base vai sempre no início do prompt dos jogadores, seguida do conjunto ativo (⭐).</DialogDescription>
         </DialogHeader>
         <div className="flex min-h-0 flex-1 flex-col gap-3 sm:flex-row">
@@ -59,7 +59,7 @@ export function RegrasDialog({ onFechar }: { onFechar: () => void }) {
             <div className="max-h-40 space-y-1 overflow-y-auto sm:max-h-[50vh]">
               {[...(base ? [base] : []), ...arquivos].map((a) => (
                 <button key={a} onClick={() => setSel(a)}
-                  className={cn('flex w-full items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-left text-sm hover:bg-muted', atual === a && 'border-primary bg-muted')}>
+                  className={cn('flex w-full items-center gap-1.5 border-b px-2 py-1.5 text-left font-heading hover:bg-muted', atual === a && 'bg-muted font-bold')}>
                   {data?.ativa === a && <Star className="size-3.5 shrink-0 fill-primary text-primary" />}
                   <span className="truncate">{a}</span>
                   {a === base && <span className="ml-auto text-xs text-muted-foreground">sempre</span>}

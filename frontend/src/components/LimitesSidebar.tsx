@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { ChevronDown } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { DialogAberto } from '@/components/DialogAberto'
 import { DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
@@ -29,7 +30,7 @@ function AjusteRpd({ usado, onFechar }: { usado: number; onFechar: () => void })
   )
   return (
     <DialogAberto onFechar={onFechar}>
-      <DialogContent className="sm:max-w-sm">
+      <DialogContent className="papel rounded-sm sm:max-w-sm">
         <DialogHeader>
           <DialogTitle>Ajustar RPD</DialogTitle>
           <DialogDescription>
@@ -131,12 +132,20 @@ export function LimitesSidebar() {
     const t = setInterval(() => setAgora(Date.now()), 1000)
     return () => clearInterval(t)
   }, [])
+  const [aberto, setAberto] = useState(() => localStorage.getItem('medidores') !== 'fechado')
+  const alternar = () => {
+    localStorage.setItem('medidores', aberto ? 'fechado' : 'aberto')
+    setAberto(!aberto)
+  }
   const decorrido = Math.max(0, Math.floor((agora - dataUpdatedAt) / 1000))
   const ativos = data ? (['rpm', 'tpm', 'rpd'] as const).filter((k) => data[k].limite > 0) : []
   return (
     <div className="hidden flex-col items-center gap-1.5 pb-1 md:flex">
-      <AnelMem />
-      {data && ativos.map((k) => (
+      <button onClick={alternar} aria-expanded={aberto} className="flex items-center gap-0.5 text-[10px] font-bold text-muted-foreground uppercase hover:text-foreground">
+        Uso <ChevronDown className={`size-3 transition-transform ${aberto ? '' : '-rotate-90'}`} />
+      </button>
+      {aberto && <AnelMem />}
+      {aberto && data && ativos.map((k) => (
         <Anel key={k} sigla={k} l={data[k]} decorrido={decorrido} onClick={k === 'rpd' ? () => setAjustando(true) : undefined} />
       ))}
       {ajustando && data && <AjusteRpd usado={data.rpd.usado} onFechar={() => setAjustando(false)} />}

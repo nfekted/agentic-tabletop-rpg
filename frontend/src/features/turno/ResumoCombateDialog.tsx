@@ -94,9 +94,9 @@ export function ResumoCombateDialog({ encerrar, onFechar, onConcluir }: {
 
   return (
     <DialogAberto onFechar={onFechar}>
-      <DialogContent className="max-h-[92vh] overflow-y-auto sm:max-w-5xl">
+      <DialogContent className="papel max-h-[92vh] overflow-y-auto rounded-sm sm:max-w-5xl">
         <DialogHeader>
-          <DialogTitle>⚔️ Contexto atual do combate</DialogTitle>
+          <DialogTitle className="text-2xl font-bold">Contexto atual do combate</DialogTitle>
           <DialogDescription>
             Tudo desde o início do combate está à esquerda. O que você escrever à direita substitui esse trecho na memória
             dos jogadores e no histórico. Deixe em branco para manter como está.
@@ -124,7 +124,7 @@ export function ResumoCombateDialog({ encerrar, onFechar, onConcluir }: {
                   <Trecho texto={g.texto} nomes={nomes} />
                 </div>
                 <div className="flex flex-col gap-2">
-                  <Textarea rows={12} className="min-h-48 flex-1" value={resumos[chave(g)] ?? ''}
+                  <Textarea rows={12} className="legivel min-h-48 flex-1" value={resumos[chave(g)] ?? ''}
                     onChange={(e) => setResumos((x) => ({ ...x, [chave(g)]: e.target.value }))}
                     placeholder="Descreva narrativamente os acontecimentos desse turno" />
                   <Button variant="outline" size="sm" className="self-start" disabled={!g.chars || sugerindo !== null} onClick={() => sugerir(g)}>

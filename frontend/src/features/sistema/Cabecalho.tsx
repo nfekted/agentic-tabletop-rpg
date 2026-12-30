@@ -23,18 +23,19 @@ export function Cabecalho() {
 
   return (
     <header className="sticky top-0 z-30 flex flex-wrap items-center gap-2 border-b bg-background/85 px-4 py-2.5 backdrop-blur">
-      <h1 className="mr-1 text-lg font-semibold">🎲 Mesa de RPG</h1>
+      <h1 className="mr-2 min-w-0 text-2xl leading-none font-bold">
+        <button title="Nome da mesa" className="block max-w-80 truncate hover:text-primary" onClick={() => abrir({ tipo: 'nome-mesa' })}>
+          {mesa?.nome ? mesa.nome.replaceAll('_', ' ') : 'Mesa sem nome'}
+        </button>
+      </h1>
       <Badge variant={ativa ? 'default' : 'secondary'}>{ativa ? '● Rodada em andamento' : 'Sem rodada'}</Badge>
-      <Button variant="ghost" size="sm" title="Nome da mesa" className="max-w-52 text-muted-foreground" onClick={() => abrir({ tipo: 'nome-mesa' })}>
-        <span className="truncate">{mesa?.nome ? `Mesa: ${mesa.nome}` : 'Sem nome da mesa'}</span>
-      </Button>
 
       <div className="ml-auto flex flex-wrap items-center gap-2">
         {regras?.ativa && (
           <Select value={regras.ativa} onValueChange={(v) => v && v !== regras.ativa && ativar.mutate(v)}>
             <SelectTrigger size="sm" aria-label="Conjunto de regras ativo" className="max-w-40"><SelectValue /></SelectTrigger>
             <SelectContent>
-              {regras.arquivos.map((a) => <SelectItem key={a} value={a}>📜 {semTxt(a)}</SelectItem>)}
+              {regras.arquivos.map((a) => <SelectItem key={a} value={a}>{semTxt(a)}</SelectItem>)}
             </SelectContent>
           </Select>
         )}

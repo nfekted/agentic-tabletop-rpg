@@ -4,7 +4,6 @@ import { Avatar } from '@/components/Avatar'
 import { Balao } from '@/components/Balao'
 import { ContextoBarra } from '@/components/ContextoBarra'
 import { StatusBars } from '@/components/StatusBars'
-import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { tokenImagemUrl } from '@/lib/api'
 import type { Fala, Jogador, Pos, Tamanho, TurnoToken } from '@/lib/types'
@@ -40,9 +39,9 @@ export function CardParticipante({
   const situacao = (p.tipo === 'personagem' ? p.jogador?.situacao : p.token.situacao) ?? ''
   return (
     <div className={cn(
-      'space-y-2 rounded-xl border bg-card p-2.5 text-sm shadow-sm',
-      suaVez && 'border-primary ring-2 ring-primary/50',
-      sobreposto && 'rotate-1 shadow-xl',
+      'papel space-y-2 rounded-sm p-2.5 text-sm',
+      suaVez && 'outline-3 outline-(--primary-mesa) outline-solid',
+      sobreposto && 'rotate-1',
     )}>
       {p.tipo === 'personagem' && <Balao fala={p.fala} nome={p.nome} compacto />}
       <p className="flex items-start gap-1 break-words font-medium">
@@ -67,7 +66,7 @@ export function CardParticipante({
       </div>
       {situacao && (
         <div className="flex flex-wrap gap-1">
-          {situacao.split(', ').map((s) => <Badge key={s} variant="outline" className="border-destructive/50 text-destructive">{s}</Badge>)}
+          {situacao.split(', ').map((s) => <span key={s} className="carimbo">{s}</span>)}
         </div>
       )}
       <StatusBars status={status} compacto urlAjuste={p.tipo === 'personagem' ? `/fichas/${p.nome}/status/ajustar` : `/turno/tokens/${p.id}/status/ajustar`} />

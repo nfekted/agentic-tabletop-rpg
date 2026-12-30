@@ -30,12 +30,12 @@ function FichaTokenDialog({ token, onFechar, onSalvar }: {
   const [f, setF] = useState(token.ficha_dados)
   return (
     <DialogAberto onFechar={onFechar}>
-      <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-xl">
+      <DialogContent className="papel max-h-[90vh] overflow-y-auto rounded-sm sm:max-w-xl">
         <DialogHeader>
           <DialogTitle>{token.tipo_icone} {token.nome_exibicao}</DialogTitle>
           <DialogDescription>Cópia usada neste combate — editar aqui não altera o token original.</DialogDescription>
         </DialogHeader>
-        <Textarea rows={10} value={f.conteudo} onChange={(e) => setF({ ...f, conteudo: e.target.value })} className="font-mono text-[13px]" />
+        <Textarea rows={10} value={f.conteudo} onChange={(e) => setF({ ...f, conteudo: e.target.value })} className="legivel" />
         {token.categoria !== 'item' && (
           <div className="grid gap-3 sm:grid-cols-2">
             <section className="space-y-2 rounded-xl border p-3">
@@ -103,13 +103,14 @@ export function TurnoView() {
       imagem: catalogo?.[k.categoria]?.arquivos.find((a) => a.arquivo === k.arquivo)?.tem_imagem,
     })),
   ]
+  const daVez = t.em_andamento ? participantes.find((p) => p.ordem === t.ordem_atual) : undefined
   const token = t.tokens.find((k) => k.id === fichaToken)
   const arquivos = cat ? (catalogo?.[cat]?.arquivos ?? []) : []
 
   return (
     <div className="space-y-5">
       <div className="flex flex-wrap items-center gap-2">
-        <h1 className="mr-auto text-xl font-semibold">⚔️ Modo mapa</h1>
+        <h1 className="mr-auto text-2xl font-bold">Modo mapa</h1>
         <Button disabled={estado.empates.length > 0 || acao.isPending} onClick={() => run(() => api.post('/turno/proxima'))}>
           {t.em_andamento ? <StepForward /> : <Play />} {t.em_andamento ? 'Próximo turno' : 'Iniciar turnos'}
         </Button>
@@ -117,20 +118,19 @@ export function TurnoView() {
         <Button variant="outline" onClick={() => (t.em_andamento ? setResumo('encerrar') : run(() => api.del('/turno')))}><Square /> Encerrar modo</Button>
       </div>
       {estado.empates.length > 0 && (
-        <p className="flex items-center gap-2 rounded-lg border border-amber-400/50 bg-amber-400/10 p-2 text-sm text-amber-200">
+        <p className="flex items-center gap-2 rounded-lg border border-primary/50 bg-primary/10 p-2 text-sm text-(--cor-acao)">
           <AlertTriangle className="size-4" /> Empate na(s) ordem(ns) {estado.empates.join(', ')}. Defina ordens distintas.
         </p>
       )}
 
-      <div className="grid gap-5 xl:grid-cols-[22rem_1fr]">
-        <div className="space-y-4">
+      <div className="space-y-4">
           <FilaIniciativa
             participantes={participantes} emAndamento={t.em_andamento} ordemAtual={t.ordem_atual}
             onSalvar={(ids) => run(() => api.put('/turno/fila', { ids }))}
           />
-          <section className="space-y-2 rounded-2xl border bg-card p-4">
-            <h2 className="font-semibold">👾 Adicionar token ao combate</h2>
-            <div className="flex flex-wrap gap-1.5">
+          <section className="flex flex-wrap items-center gap-3">
+            <h2 className="font-bold">Adicionar token ao combate</h2>
+            <div className="flex max-w-xl flex-1 flex-wrap gap-1.5">
               <Select value={cat} onValueChange={(v) => { setCat(v ?? ''); setArq('') }}>
                 <SelectTrigger className="min-w-28 flex-1"><SelectValue placeholder="Categoria" /></SelectTrigger>
                 <SelectContent>
@@ -148,7 +148,12 @@ export function TurnoView() {
               </Button>
             </div>
           </section>
-        </div>
+
+        {daVez && (
+          <p className="papel mx-auto w-fit -rotate-1 rounded-sm px-8 py-1.5 font-heading text-xl font-bold" role="status">
+            Vez de {daVez.nome}
+          </p>
+        )}
 
         <Mapa
           mapa={t.mapa}
