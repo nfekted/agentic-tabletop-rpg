@@ -46,13 +46,15 @@ export function AtributosValores({ atributos, onChange }: { atributos: ParNomeVa
   return (
     <section className="space-y-2 rounded-xl border p-3">
       <h3 className="text-sm font-semibold">Atributos</h3>
-      {atributos.map((a, i) => (
-        <div key={a.nome} className="grid grid-cols-[1fr_7rem] items-center gap-2">
-          <span className="text-sm">{a.nome}</span>
-          <Input value={a.valor} aria-label={`${a.nome}: valor`}
-            onChange={(e) => onChange(patchAt(atributos, i, { valor: e.target.value }))} />
-        </div>
-      ))}
+      <div className="flex flex-wrap justify-around gap-3">
+        {atributos.map((a, i) => (
+          <label key={a.nome} className="flex flex-col items-center gap-1">
+            <Input value={a.valor} aria-label={`${a.nome}: valor`} className="circulo"
+              onChange={(e) => onChange(patchAt(atributos, i, { valor: e.target.value }))} />
+            <span className="font-heading text-sm font-bold">{a.nome}</span>
+          </label>
+        ))}
+      </div>
     </section>
   )
 }

@@ -5,9 +5,9 @@ import type { Habilidade, Habilidades } from '@/lib/types'
 import { patchAt, removeAt } from '@/lib/utils'
 
 const BLOCOS = [
-  { chave: 'habilidades', titulo: 'Habilidades', singular: 'Habilidade', exemplo: 'Camuflar', cor: 'border-l-sky-400' },
-  { chave: 'poderes', titulo: 'Poderes', singular: 'Poder', exemplo: 'Golpe sísmico', cor: 'border-l-violet-400' },
-  { chave: 'passivas', titulo: 'Passivas', singular: 'Passiva', exemplo: 'Visão no escuro', cor: 'border-l-emerald-400' },
+  { chave: 'habilidades', titulo: 'Habilidades', singular: 'Habilidade', exemplo: 'Camuflar', cor: 'border-l-(--cor-duvida)' },
+  { chave: 'poderes', titulo: 'Poderes', singular: 'Poder', exemplo: 'Golpe sísmico', cor: 'border-l-(--cor-privado)' },
+  { chave: 'passivas', titulo: 'Passivas', singular: 'Passiva', exemplo: 'Visão no escuro', cor: 'border-l-(--cor-chamar)' },
 ] as const
 
 export function HabilidadesEditor({ valor, onChange }: { valor: Habilidades; onChange: (h: Habilidades) => void }) {

@@ -144,6 +144,12 @@ export function ItensEditor({ valor, onChange, transferencia }: { valor: Itens; 
         </p>
         <Input value={busca} onChange={(e) => setBusca(e.target.value)} placeholder="Buscar item" aria-label="Buscar item"
           className="ml-auto h-7 w-36" />
+        <div className="barra w-full" aria-hidden>
+          <div style={{
+            width: `${valor.tamanho_mochila > 0 ? Math.min(100, (carregado / valor.tamanho_mochila) * 100) : carregado > 0 ? 100 : 0}%`,
+            '--c': livre < 0 ? 'var(--destructive)' : 'var(--muted-foreground)',
+          } as React.CSSProperties} />
+        </div>
       </div>
 
       <DndContext sensors={sensors} onDragStart={(e) => {

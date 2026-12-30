@@ -79,3 +79,34 @@
   inset: 0;
   background: repeating-linear-gradient(90deg, transparent 0 calc(10% - 1px), var(--card) calc(10% - 1px) 10%);
 }
+
+/* campos dentro da folha: escritos a caneta sobre uma linha.
+   :where mantém a especificidade baixa para as exceções (como .circulo) vencerem */
+.papel :where(input:not([type='checkbox'], [type='color']), textarea) {
+  border-width: 0 0 1.5px;
+  border-radius: 0;
+  background-color: transparent;
+  color: var(--tinta);
+  font-family: var(--font-mao);
+  font-size: 1.35rem;
+  line-height: 1.75rem;
+}
+.papel :where(textarea) {
+  border-width: 1.5px;
+  border-radius: 4px;
+  background-image: repeating-linear-gradient(transparent 0 calc(1.75rem - 1px), rgb(40 60 110 / 14%) calc(1.75rem - 1px) 1.75rem);
+  background-attachment: local;
+}
+
+/* valor de atributo circulado à mão */
+input.circulo {
+  width: 4rem;
+  height: 4rem;
+  padding: 0;
+  border-width: 2px;
+  border-color: currentColor;
+  border-radius: 48% 52% 50% 50% / 52% 48% 52% 48%;
+  text-align: center;
+  font-family: var(--font-mao);
+  font-size: 1.9rem;
+}

@@ -30,6 +30,8 @@ const CAMPOS_PERSONALIDADE: Campo[] = [
   { chave: 'segredos_pessoais', rotulo: 'Segredos pessoais', dica: 'Informações confidenciais de background' },
 ]
 
+const SEPARADOR = 'h-auto flex-none rounded-b-none border border-b-0 border-border bg-muted px-3 py-1.5 data-active:bg-primary data-active:text-primary-foreground dark:data-active:bg-primary dark:data-active:text-primary-foreground data-active:hover:text-primary-foreground dark:data-active:hover:text-primary-foreground'
+
 // rascunho: ficha ainda não gravada (ex.: gerada pela IA); o rodapé vira "Voltar" / "Criar personagem"
 type Rascunho = { onCriar: (f: Ficha) => void; onVoltar: () => void; criando: boolean; bloqueado: boolean }
 
@@ -62,13 +64,13 @@ export function FichaForm({ inicial, nome, aba, onFechar, rascunho }: {
         <Input id="mods" value={f.modificadores} onChange={(e) => setF({ ...f, modificadores: e.target.value })} placeholder="Envenenado, +2 Força" />
       </div>
       <Tabs defaultValue={aba ?? 'base'}>
-        <TabsList className="flex-wrap">
-          <TabsTrigger value="base">Base</TabsTrigger>
-          <TabsTrigger value="status">Status</TabsTrigger>
-          <TabsTrigger value="geral">Atributos e perícias</TabsTrigger>
-          <TabsTrigger value="habilidades">Habilidades</TabsTrigger>
-          <TabsTrigger value="itens">Itens</TabsTrigger>
-          <TabsTrigger value="personalidade">Personalidade</TabsTrigger>
+        <TabsList className="w-full justify-start gap-1 overflow-x-auto rounded-none border-b bg-transparent p-0 group-data-horizontal/tabs:h-auto">
+          <TabsTrigger value="base" className={SEPARADOR}>Base</TabsTrigger>
+          <TabsTrigger value="status" className={SEPARADOR}>Status</TabsTrigger>
+          <TabsTrigger value="geral" className={SEPARADOR}>Atributos e perícias</TabsTrigger>
+          <TabsTrigger value="habilidades" className={SEPARADOR}>Habilidades</TabsTrigger>
+          <TabsTrigger value="itens" className={SEPARADOR}>Itens</TabsTrigger>
+          <TabsTrigger value="personalidade" className={SEPARADOR}>Personalidade</TabsTrigger>
         </TabsList>
         <TabsContent value="base" className="pt-2">
           <CamposFixos campos={CAMPOS_BASE} valores={f.base} onChange={(v) => setF({ ...f, base: v as Ficha['base'] })} />
@@ -123,9 +125,9 @@ export function FichaEditor({ nome, aba, onFechar }: { nome: string; aba?: strin
   const { data, isLoading } = useFicha(nome)
   return (
     <DialogAberto onFechar={onFechar}>
-      <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-4xl">
+      <DialogContent className="papel max-h-[90vh] grid-cols-[minmax(0,1fr)] overflow-y-auto rounded-sm sm:max-w-4xl">
         <DialogHeader>
-          <DialogTitle>Ficha de {nome}</DialogTitle>
+          <DialogTitle className="text-2xl font-bold">Ficha de {nome}</DialogTitle>
           <DialogDescription>Preencha os campos; o que ficar em branco não vai para o prompt do agente.</DialogDescription>
         </DialogHeader>
         {isLoading || !data ? <Carregando /> : <FichaForm inicial={data} nome={nome} aba={aba} onFechar={onFechar} />}
