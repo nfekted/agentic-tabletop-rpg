@@ -1,0 +1,104 @@
+/* Tema taverna: tábuas de madeira, pergaminho, cobre e lacre. */
+
+/* a Kalam é bem maior que a Caveat; o size-adjust mantém os textos no mesmo espaço */
+@font-face {
+    font-family: 'Pena';
+    src: url('@fontsource/kalam/files/kalam-latin-400-normal.woff2') format('woff2');
+    size-adjust: 82%;
+    font-display: swap;
+}
+
+[data-theme='taverna'] {
+    --font-corpo: 'Alegreya Variable', serif;
+    --font-titulo: 'Grenze Gotisch Variable', serif;
+    --font-mao: 'Pena', cursive;
+
+    --radius: 0.25rem;
+    --brilho: #5a3216;
+
+    --background: #1d120b;
+    --foreground: #f1e3c6;
+    --card: #2c1d12;
+    --card-foreground: #f1e3c6;
+    --popover: #32210f;
+    --popover-foreground: #f1e3c6;
+    --primary: #e2934a;
+    --primary-foreground: #221104;
+    --secondary: #3d2a1a;
+    --secondary-foreground: #f1e3c6;
+    --muted: #372517;
+    --muted-foreground: #c0a886;
+    --accent: #4b3421;
+    --accent-foreground: #f1e3c6;
+    --destructive: #f0705c;
+    --border: #5a402a;
+    --input: #6e5036;
+    --ring: #e2934a;
+    --chart-1: #e2934a;
+    --chart-2: #a3b06a;
+    --chart-3: #6fb37c;
+    --chart-4: #f0705c;
+    --chart-5: #86a9bd;
+    --sidebar: #150c07;
+    --sidebar-foreground: #f1e3c6;
+    --sidebar-primary: #e2934a;
+    --sidebar-primary-foreground: #221104;
+    --sidebar-accent: #3d2a1a;
+    --sidebar-accent-foreground: #f1e3c6;
+    --sidebar-border: #3d2a1a;
+    --sidebar-ring: #e2934a;
+
+    /* pergaminho e tinta ferrogálica */
+    --papel: #dfc693;
+    --papel-sombra: #a9854f;
+    --tinta: #35200f;
+    --lapis: #553f28;
+    --primary-mesa: var(--primary);
+    --carimbo: #85180f;
+    --foto: #b08a4a;
+
+    /* marcas nas falas e na barra de contexto */
+    --cor-acao: #f4c97e;
+    --cor-chamar: #a5d396;
+    --cor-duvida: #a3cbe0;
+    --cor-privado: #cdaee8;
+    --ctx-verde: #6fbf5f;
+    --ctx-ambar: #f0a028;
+    --ctx-vermelho: #e8503c;
+}
+
+/* tábuas da mesa: emendas verticais, veios e a luz da lareira vinda de cima */
+[data-theme='taverna'] body {
+    background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='440' height='440'%3E%3Cfilter id='v' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.09 .004' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.1 0 0 0 -.4'/%3E%3C/filter%3E%3Crect width='440' height='440' filter='url(%23v)'/%3E%3C/svg%3E"),
+        repeating-linear-gradient(90deg, transparent 0 217px, rgb(0 0 0 / 45%) 217px 219px, rgb(255 210 160 / 6%) 219px 220px),
+        radial-gradient(ellipse 120% 80% at 50% 0%, var(--brilho), transparent 75%);
+    background-attachment: scroll, scroll, fixed;
+}
+
+/* manchas e bordas queimadas do pergaminho. :where para não apagar as linhas do .pautado */
+:where([data-theme='taverna']) .papel {
+    background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='m' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012' numOctaves='5' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .27 0 0 0 0 .08 .7 0 0 0 -.22'/%3E%3C/filter%3E%3Crect width='320' height='320' filter='url(%23m)'/%3E%3C/svg%3E"),
+        radial-gradient(ellipse at center, transparent 55%, rgb(120 72 22 / 28%));
+}
+
+/* lacre de cera no lugar da fita adesiva */
+[data-theme='taverna'] .fita {
+    top: -0.8rem;
+    width: 1.7rem;
+    height: 1.7rem;
+    border-radius: 48% 52% 46% 54% / 53% 47% 55% 45%;
+    background: radial-gradient(circle, #7a140d 0 32%, #b5382a 34% 40%, #961f14 42%);
+    box-shadow: 0 2px 4px rgb(0 0 0 / 45%);
+}
+
+/* siglas e nomes pequenos (FOR, AGI, INT) ficam ilegíveis em gótico */
+[data-theme='taverna'] :is(b.font-heading, span.font-heading.text-sm) {
+    font-family: var(--font-corpo);
+}
+
+/* a Alegreya é larga para botões: eles quebrariam de linha nas fichas estreitas */
+[data-theme='taverna'] button:not(.font-heading, .font-hand) {
+    font-family: 'Alegreya Sans', sans-serif;
+}

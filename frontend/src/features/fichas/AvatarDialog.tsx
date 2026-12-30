@@ -27,7 +27,7 @@ export function AvatarDialog({ nome, onFechar }: { nome: string; onFechar: () =>
           <DialogTitle>Foto de {nome}</DialogTitle>
           <DialogDescription>Aparece no card do jogador e no modo mapa.</DialogDescription>
         </DialogHeader>
-        <div className="mx-auto -rotate-2 bg-[#f6f2e8] p-2 pb-7 shadow-md">
+        <div className="mx-auto -rotate-2 bg-(--foto,#f6f2e8) p-2 pb-7 shadow-md">
           {previa
             ? <img src={previa} alt="Prévia" className="size-40 object-cover" />
             : <Avatar nome={nome} v={j?.avatar_v ?? null} className="size-40 rounded-none text-3xl ring-0" />}

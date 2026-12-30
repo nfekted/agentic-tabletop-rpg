@@ -2,6 +2,7 @@
 export const TEMAS = [
   { id: 'mesa', nome: 'Mesa' },
   { id: 'arcano', nome: 'Arcano' },
+  { id: 'taverna', nome: 'Taverna' },
 ]
 
 const CHAVE = 'tema'

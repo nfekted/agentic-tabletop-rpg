@@ -68,7 +68,7 @@ export function NovoJogadorDialog({ onFechar }: { onFechar: () => void }) {
         </div>
         {modo === 'nome' ? (
           <div className="flex items-end gap-4">
-            <div className="-rotate-3 bg-[#f6f2e8] p-1 pb-3 shadow-md">
+            <div className="-rotate-3 bg-(--foto,#f6f2e8) p-1 pb-3 shadow-md">
               <Avatar nome={nome.trim() || '?'} v={null} className="size-20 rounded-none text-xl ring-0" />
             </div>
             <Input autoFocus className="flex-1" placeholder="Nome do jogador" value={nome} onChange={(e) => setNome(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && enviar()} />

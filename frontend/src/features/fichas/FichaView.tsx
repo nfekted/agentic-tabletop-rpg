@@ -74,7 +74,7 @@ export function FichaView({ nome, onFechar }: { nome: string; onFechar: () => vo
         {!f ? <p>Carregando…</p> : (
           <>
             <div className="flex flex-col items-start gap-4 sm:flex-row">
-              <div className="-rotate-3 bg-[#f6f2e8] p-1.5 pb-5 shadow-md">
+              <div className="-rotate-3 bg-(--foto,#f6f2e8) p-1.5 pb-5 shadow-md">
                 <Avatar nome={nome} v={j?.avatar_v ?? null} className="size-28 rounded-none text-2xl ring-0" />
               </div>
               <div className="w-full min-w-0 flex-1 space-y-1">

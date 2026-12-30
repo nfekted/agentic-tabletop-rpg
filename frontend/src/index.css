@@ -8,8 +8,12 @@
 @import "@fontsource/alegreya-sc/500.css";
 @import "@fontsource/alegreya-sc/700.css";
 @import "@fontsource-variable/caveat";
+@import "@fontsource-variable/alegreya";
+@import "@fontsource-variable/alegreya/wght-italic.css";
+@import "@fontsource-variable/grenze-gotisch";
 @import "./themes/mesa.css";
 @import "./themes/arcano.css";
+@import "./themes/taverna.css";
 @import "./themes/papel.css";
 
 @custom-variant dark (&:is(.dark *));

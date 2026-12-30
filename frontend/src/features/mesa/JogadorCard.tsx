@@ -74,7 +74,7 @@ export function JogadorCard({ jogador: j, fala }: { jogador: Jogador; fala?: Fal
             onClick={() => abrir({ tipo: 'avatar', nome: j.nome })}
             aria-label="Foto"
             title="Trocar foto"
-            className="relative shrink-0 -rotate-3 bg-[#f6f2e8] p-1 pb-3 shadow-md transition-transform motion-safe:hover:rotate-0"
+            className="relative shrink-0 -rotate-3 bg-(--foto,#f6f2e8) p-1 pb-3 shadow-md transition-transform motion-safe:hover:rotate-0"
           >
             <Avatar nome={j.nome} v={j.avatar_v} className="size-12 rounded-none ring-0" />
             <Camera className="absolute right-1 bottom-0 size-3 text-[#55504a]" />
