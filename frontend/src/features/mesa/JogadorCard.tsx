@@ -1,12 +1,15 @@
-import { Backpack, BookOpen, Camera, Eye, HeartPulse, Loader2, Pencil, Skull, Trash2 } from 'lucide-react'
+import { useRef } from 'react'
+import { Backpack, BookOpen, Camera, Eye, HeartPulse, Pencil, Skull, Trash2 } from 'lucide-react'
 import { Avatar } from '@/components/Avatar'
 import { Balao } from '@/components/Balao'
 import { ContextoBarra } from '@/components/ContextoBarra'
+import { D20 } from '@/components/D20'
 import { StatusBars } from '@/components/StatusBars'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { usePensando } from '@/hooks/eventos'
 import { useAcao } from '@/hooks/queries'
+import { gsap, useAoMudar, useTremor } from '@/lib/animacao'
 import { api } from '@/lib/api'
 import type { Fala, Jogador } from '@/lib/types'
 import { useUi } from '@/lib/ui-context'
@@ -46,13 +49,20 @@ export function JogadorCard({ jogador: j, fala }: { jogador: Jogador; fala?: Fal
     j.morto ? `${j.nome} voltou à mesa.` : `${j.nome} foi marcado como morto.`,
   )
 
+  const folha = useTremor<HTMLElement>(j.status)
+  const carimbo = useRef<HTMLParagraphElement>(null)
+  useAoMudar(j.morto, () => {
+    if (j.morto) gsap.from(carimbo.current, { scale: 4, opacity: 0, duration: 0.35, ease: 'power4.in', clearProps: 'all' })
+  })
+
   // balão e folha ocupam duas linhas da grade (subgrid): as folhas de uma fileira começam na mesma altura
   return (
-    <div className="group row-span-2 grid grid-rows-subgrid gap-y-3">
+    <div data-carta className="group row-span-2 grid grid-rows-subgrid gap-y-3">
       <div className="flex flex-col justify-end">
         <Balao fala={fala} nome={j.nome} />
       </div>
       <article
+        ref={folha}
         className={cn(
           'papel relative flex flex-col gap-3 rounded-sm px-4 pt-5 pb-2 sm:group-odd:-rotate-[0.5deg] sm:group-even:rotate-[0.5deg]',
           j.morto && 'opacity-70 grayscale',
@@ -72,10 +82,10 @@ export function JogadorCard({ jogador: j, fala }: { jogador: Jogador; fala?: Fal
           <div className="min-w-0 flex-1">
             <h3 className="truncate font-hand text-4xl leading-none font-bold">{j.nome}</h3>
             {j.morto ? (
-              <p className="carimbo mt-1"><Skull className="mr-1 inline size-3" />Morto</p>
+              <p ref={carimbo} className="carimbo mt-1"><Skull className="mr-1 inline size-3" />Morto</p>
             ) : pensando ? (
               <p className="flex items-center gap-1 text-sm">
-                <Loader2 className="size-3 animate-spin" /> pensando…
+                <D20 /> pensando…
               </p>
             ) : (
               !mods.length && <p className="text-sm text-muted-foreground">sem modificadores</p>

@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react'
 import { ImagePlus, Library, Loader2, Send, X } from 'lucide-react'
+import { D20 } from '@/components/D20'
 import { Button } from '@/components/ui/button'
 import { Switch } from '@/components/ui/switch'
 import { Textarea } from '@/components/ui/textarea'
@@ -144,7 +145,7 @@ export function AcaoMestre() {
         </Button>
       </div>
       {pensando.size > 0 && (
-        <p className="text-xs text-muted-foreground">Respondendo: {[...pensando].join(', ')}…</p>
+        <p className="flex items-center gap-2 text-xs text-muted-foreground"><D20 className="text-primary" /> Respondendo: {[...pensando].join(', ')}…</p>
       )}
 
       <CenasDialog aberto={cenas} onFechar={() => setCenas(false)} textoAtual={texto} onUsar={setTexto} />

@@ -1,5 +1,7 @@
+import { useRef } from 'react'
 import { Plus } from 'lucide-react'
 import { useJogadores, useSessao } from '@/hooks/queries'
+import { gsap, semMovimento, useGSAP } from '@/lib/animacao'
 import { useUi } from '@/lib/ui-context'
 import { AcaoMestre } from './AcaoMestre'
 import { FilaRequests } from './FilaRequests'
@@ -11,10 +13,19 @@ export function Mesa() {
   const { data: jogadores = [], isLoading } = useJogadores()
   const { data: sessao } = useSessao()
   const { abrir } = useUi()
+  const grade = useRef<HTMLDivElement>(null)
+
+  // as fichas são distribuídas na mesa, uma a uma
+  useGSAP(() => {
+    if (!jogadores.length || semMovimento()) return
+    gsap.from('[data-carta]', {
+      x: -40, y: -30, rotation: -8, opacity: 0, duration: 0.45, ease: 'back.out(1.4)', stagger: 0.08, clearProps: 'all',
+    })
+  }, { scope: grade, dependencies: [jogadores.length > 0] })
 
   return (
     <div className="space-y-6">
-      <div className="grid grid-cols-1 gap-x-5 gap-y-4 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
+      <div ref={grade} className="grid grid-cols-1 gap-x-5 gap-y-4 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
         {jogadores.map((j) => (
           <JogadorCard key={j.nome} jogador={j} fala={sessao?.ultima_fala[j.nome]} />
         ))}

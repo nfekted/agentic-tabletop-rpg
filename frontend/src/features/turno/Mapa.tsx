@@ -6,6 +6,7 @@ import {
 import { ImagePlus, Map as MapaIcone, PencilRuler, Trash2, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
+import { gsap, useAoMudar } from '@/lib/animacao'
 import { imagemMapaUrl } from '@/lib/api'
 import type { AjusteImagem, GradeMapa, Pos, Tamanho, TurnoArea, TurnoMapa, TurnoObstaculo } from '@/lib/types'
 import { cn } from '@/lib/utils'
@@ -323,6 +324,11 @@ export function Mapa({
   const [fechouDaVez, setFechouDaVez] = useState(false)
   const [vezAnterior, setVezAnterior] = useState(vezId)
   if (vezAnterior !== vezId) { setVezAnterior(vezId); setFechouDaVez(false) }
+  // a miniatura de quem recebe a vez dá um pulo
+  useAoMudar(vezId, () => {
+    const peca = grade.current?.querySelector('.da-vez > *')
+    if (peca) gsap.fromTo(peca, { y: 0 }, { y: -18, duration: 0.22, ease: 'power2.out', yoyo: true, repeat: 3, clearProps: 'transform' })
+  })
 
   const aberto = (p: Part) => abertos.has(p.id) || (p.id === vezId && !fechouDaVez)
   const alternar = (p: Part) => {
@@ -464,7 +470,7 @@ export function Mapa({
             onExcluirArea={onExcluirArea} onExcluirObstaculo={onExcluirObstaculo}>
             {noMapa.map((p) => (
               <Arrastavel key={p.id} p={p} desativado={editando} onClick={() => alternar(p)}
-                className={cn('miniatura z-10 flex items-center justify-center', grande(p) && 'p-1')}
+                className={cn('miniatura z-10 flex items-center justify-center', grande(p) && 'p-1', suaVez(p) && 'da-vez')}
                 style={{ gridColumn: `${p.pos!.x + 1} / span ${p.tamanho.largura}`, gridRow: `${p.pos!.y + 1} / span ${p.tamanho.altura}` }}>
                 <Icone p={p} className={cn(
                   grande(p) ? 'size-full rounded-2xl text-3xl' : 'size-10 rounded-full',

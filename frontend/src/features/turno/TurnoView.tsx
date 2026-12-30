@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { AlertTriangle, FileText, Play, Plus, Swords, Square, StepForward } from 'lucide-react'
 import { toast } from 'sonner'
@@ -16,6 +16,7 @@ import { Historico } from '@/features/mesa/Historico'
 import { Pendencias } from '@/features/mesa/Pendencias'
 import { AtributosValores, StatusValores } from '@/features/fichas/ValoresPadrao'
 import { useJogadores, useSessao, useTokens, useTurno } from '@/hooks/queries'
+import { gsap, semMovimento, useGSAP } from '@/lib/animacao'
 import { api } from '@/lib/api'
 import type { TurnoEstado, TurnoToken } from '@/lib/types'
 import { semTxt } from '@/lib/utils'
@@ -23,6 +24,19 @@ import { Mapa } from './Mapa'
 import { ResumoCombateDialog } from './ResumoCombateDialog'
 import { FilaIniciativa } from './FilaIniciativa'
 import type { Part } from './Participante'
+
+// Faixa de quem está na vez; o `key` por participante faz a entrada repetir a cada turno.
+function FaixaVez({ nome }: { nome: string }) {
+  const faixa = useRef<HTMLParagraphElement>(null)
+  useGSAP(() => {
+    if (!semMovimento()) gsap.from(faixa.current, { y: -24, scale: 1.4, opacity: 0, duration: 0.45, ease: 'back.out(2)', clearProps: 'all' })
+  })
+  return (
+    <p ref={faixa} className="papel mx-auto w-fit -rotate-1 rounded-sm px-8 py-1.5 font-heading text-xl font-bold" role="status">
+      Vez de {nome}
+    </p>
+  )
+}
 
 function FichaTokenDialog({ token, onFechar, onSalvar }: {
   token: TurnoToken; onFechar: () => void; onSalvar: (f: TurnoToken['ficha_dados']) => void
@@ -149,11 +163,7 @@ export function TurnoView() {
             </div>
           </section>
 
-        {daVez && (
-          <p className="papel mx-auto w-fit -rotate-1 rounded-sm px-8 py-1.5 font-heading text-xl font-bold" role="status">
-            Vez de {daVez.nome}
-          </p>
-        )}
+        {daVez && <FaixaVez key={daVez.id} nome={daVez.nome} />}
 
         <Mapa
           mapa={t.mapa}

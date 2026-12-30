@@ -1,7 +1,8 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { Info, MessageSquare, X } from 'lucide-react'
 import { DetalhesDialog } from '@/components/DetalhesDialog'
 import { TaggedText } from '@/components/TaggedText'
+import { gsap, useAoMudar } from '@/lib/animacao'
 import type { Fala } from '@/lib/types'
 import { cn } from '@/lib/utils'
 
@@ -9,6 +10,10 @@ import { cn } from '@/lib/utils'
 export function Balao({ fala, nome, compacto }: { fala?: Fala; nome?: string; compacto?: boolean }) {
   const [fechada, setFechada] = useState<number | null>(null)
   const [info, setInfo] = useState(false)
+  const balao = useRef<HTMLDivElement>(null)
+  useAoMudar(fala?.seq, () => {
+    if (balao.current) gsap.from(balao.current, { scale: 0.5, y: 14, opacity: 0, transformOrigin: '0% 100%', duration: 0.4, ease: 'back.out(2)', clearProps: 'all' })
+  })
   if (!fala) return null
 
   if (fechada === fala.seq)
@@ -28,7 +33,7 @@ export function Balao({ fala, nome, compacto }: { fala?: Fala; nome?: string; co
       : 'border-2 border-dashed border-primary/70 bg-card'
 
   return (
-    <div>
+    <div ref={balao}>
       <div
         className={cn(
           'relative max-h-48 overflow-y-auto rounded-2xl rounded-bl-sm border px-3 py-2 pr-11 text-sm leading-snug shadow-md',

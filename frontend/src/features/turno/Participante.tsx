@@ -5,6 +5,7 @@ import { Balao } from '@/components/Balao'
 import { ContextoBarra } from '@/components/ContextoBarra'
 import { StatusBars } from '@/components/StatusBars'
 import { Button } from '@/components/ui/button'
+import { useTremor } from '@/lib/animacao'
 import { tokenImagemUrl } from '@/lib/api'
 import type { Fala, Jogador, Pos, Tamanho, TurnoToken } from '@/lib/types'
 import { useUi } from '@/lib/ui-context'
@@ -37,8 +38,9 @@ export function CardParticipante({
   const { abrir } = useUi()
   const status = p.tipo === 'personagem' ? (p.jogador?.status ?? []) : p.token.ficha_dados.status
   const situacao = (p.tipo === 'personagem' ? p.jogador?.situacao : p.token.situacao) ?? ''
+  const ficha = useTremor<HTMLDivElement>(status)
   return (
-    <div className={cn(
+    <div ref={ficha} className={cn(
       'papel space-y-2 rounded-sm p-2.5 text-sm',
       suaVez && 'outline-3 outline-(--primary-mesa) outline-solid',
       sobreposto && 'rotate-1',
