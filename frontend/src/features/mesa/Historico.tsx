@@ -30,7 +30,7 @@ export function Historico() {
   }, [linhas.length])
 
   return (
-    <section className="papel flex h-full max-h-[32rem] min-h-64 flex-col rounded-sm border-l-[0.8rem] border-l-(--carimbo)">
+    <section className="papel flex h-full max-h-[32rem] min-h-64 flex-col xl:h-auto xl:max-h-none xl:flex-1 rounded-sm border-l-[0.8rem] border-l-(--carimbo)">
       <h2 className="border-b px-5 py-3 text-xl font-bold">Diário da sessão</h2>
       <div className="pautado flex-1 overflow-y-auto px-5">
         {linhas.length === 0 && <p className="font-hand text-2xl leading-7 text-muted-foreground">A página ainda está em branco.</p>}

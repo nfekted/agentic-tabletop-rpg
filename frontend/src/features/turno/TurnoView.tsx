@@ -10,10 +10,7 @@ import {
 } from '@/components/ui/dialog'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Textarea } from '@/components/ui/textarea'
-import { AcaoMestre } from '@/features/mesa/AcaoMestre'
-import { FilaRequests } from '@/features/mesa/FilaRequests'
-import { Historico } from '@/features/mesa/Historico'
-import { Pendencias } from '@/features/mesa/Pendencias'
+import { ComNarracao } from '@/features/mesa/ComNarracao'
 import { AtributosValores, StatusValores } from '@/features/fichas/ValoresPadrao'
 import { useJogadores, useSessao, useTokens, useTurno } from '@/hooks/queries'
 import { gsap, semMovimento, useGSAP } from '@/lib/animacao'
@@ -122,7 +119,7 @@ export function TurnoView() {
   const arquivos = cat ? (catalogo?.[cat]?.arquivos ?? []) : []
 
   return (
-    <div className="space-y-5">
+    <ComNarracao>
       <div className="flex flex-wrap items-center gap-2">
         <h1 className="mr-auto text-2xl font-bold">Modo mapa</h1>
         <Button disabled={estado.empates.length > 0 || acao.isPending} onClick={() => run(() => api.post('/turno/proxima'))}>
@@ -192,13 +189,6 @@ export function TurnoView() {
         />
       </div>
 
-      <FilaRequests />
-      <Pendencias />
-      <div className="grid gap-6 lg:grid-cols-2">
-        <AcaoMestre />
-        <Historico />
-      </div>
-
       {resumo && (
         <ResumoCombateDialog
           encerrar={resumo === 'encerrar'} onFechar={() => setResumo(null)}
@@ -211,6 +201,6 @@ export function TurnoView() {
           onSalvar={(f) => run(() => api.put(`/turno/tokens/${token.id}/ficha`, f))}
         />
       )}
-    </div>
+    </ComNarracao>
   )
 }

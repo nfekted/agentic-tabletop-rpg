@@ -12,6 +12,7 @@ import { FilaAviso } from '@/features/sistema/FilaAviso'
 import { ConfigDialog } from '@/features/sistema/ConfigDialog'
 import { CancelarRodadaDialog, ExcluirJogadorDialog, NomeMesaDialog, NovoJogadorDialog } from '@/features/sistema/Dialogos'
 import { MesasDialog } from '@/features/sistema/MesasDialog'
+import { Momentos } from '@/features/sistema/Momentos'
 import { PadraoFichaDialog } from '@/features/sistema/PadraoFichaDialog'
 import { RegrasDialog } from '@/features/sistema/RegrasDialog'
 import { Sidebar } from '@/features/sistema/Sidebar'
@@ -62,6 +63,7 @@ export default function App() {
       <Modais modal={modal} fechar={ctx.fechar} />
       <CompressaoWatcher />
       <FilaAviso />
+      <Momentos />
     </UiContext.Provider>
   )
 }

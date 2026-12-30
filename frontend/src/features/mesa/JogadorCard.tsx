@@ -27,7 +27,7 @@ function Acao({ icone: Icone, rotulo, texto, onClick, perigo }: {
             size={texto ? 'xs' : 'icon-sm'}
             onClick={onClick}
             aria-label={rotulo}
-            className={perigo ? 'hover:text-destructive' : undefined}
+            className={cn(texto && 'px-1', perigo && 'hover:text-destructive')}
           />
         }
       >
@@ -64,7 +64,7 @@ export function JogadorCard({ jogador: j, fala }: { jogador: Jogador; fala?: Fal
       <article
         ref={folha}
         className={cn(
-          'papel relative flex flex-col gap-3 rounded-sm px-4 pt-5 pb-2 sm:group-odd:-rotate-[0.5deg] sm:group-even:rotate-[0.5deg]',
+          'papel relative flex flex-col gap-2 rounded-sm px-3 pt-4 pb-1.5 sm:group-odd:-rotate-[0.5deg] sm:group-even:rotate-[0.5deg]',
           j.morto && 'opacity-70 grayscale',
         )}
       >
@@ -76,11 +76,11 @@ export function JogadorCard({ jogador: j, fala }: { jogador: Jogador; fala?: Fal
             title="Trocar foto"
             className="relative shrink-0 -rotate-3 bg-[#f6f2e8] p-1 pb-3 shadow-md transition-transform motion-safe:hover:rotate-0"
           >
-            <Avatar nome={j.nome} v={j.avatar_v} className="size-16 rounded-none ring-0" />
+            <Avatar nome={j.nome} v={j.avatar_v} className="size-12 rounded-none ring-0" />
             <Camera className="absolute right-1 bottom-0 size-3 text-[#55504a]" />
           </button>
           <div className="min-w-0 flex-1">
-            <h3 className="truncate font-hand text-4xl leading-none font-bold">{j.nome}</h3>
+            <h3 className="truncate font-hand text-3xl leading-none font-bold">{j.nome}</h3>
             {j.morto ? (
               <p ref={carimbo} className="carimbo mt-1"><Skull className="mr-1 inline size-3" />Morto</p>
             ) : pensando ? (
@@ -104,13 +104,14 @@ export function JogadorCard({ jogador: j, fala }: { jogador: Jogador; fala?: Fal
             {j.situacao.split(', ').map((s) => <span key={s} className="carimbo">{s}</span>)}
           </div>
         )}
-        <StatusBars status={j.status} urlAjuste={`/fichas/${j.nome}/status/ajustar`} />
-        {!j.morto && <ContextoBarra ctx={j.contexto} />}
-        <div className="-mx-2 mt-auto flex flex-wrap items-center border-t border-dashed pt-1.5">
+        <StatusBars linha status={j.status} urlAjuste={`/fichas/${j.nome}/status/ajustar`} />
+        {/* o contexto só ocupa espaço quando está perto do limite; antes disso, fica na dica do botão Memória */}
+        {!j.morto && j.contexto && j.contexto.faixa !== 'verde' && <ContextoBarra ctx={j.contexto} />}
+        <div className="-mx-2 mt-auto flex flex-wrap items-center border-t border-dashed pt-1">
           <Acao icone={Eye} texto="Ficha" rotulo="Ver ficha" onClick={() => abrir({ tipo: 'ficha-ver', nome: j.nome })} />
           <Acao icone={Pencil} texto="Editar" rotulo="Editar ficha" onClick={() => abrir({ tipo: 'ficha-editar', nome: j.nome })} />
           <Acao icone={Backpack} texto="Mochila" rotulo="Ver mochila" onClick={() => abrir({ tipo: 'ficha-editar', nome: j.nome, aba: 'itens' })} />
-          <Acao icone={BookOpen} texto="Memória" rotulo="Memória" onClick={() => abrir({ tipo: 'memoria', nome: j.nome })} />
+          <Acao icone={BookOpen} texto="Memória" rotulo={j.contexto ? `Memória · contexto ${j.contexto.pct.toFixed(0)}%` : 'Memória'} onClick={() => abrir({ tipo: 'memoria', nome: j.nome })} />
           <div className="ml-auto flex">
             <Acao
               icone={j.morto ? HeartPulse : Skull}

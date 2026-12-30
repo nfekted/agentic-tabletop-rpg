@@ -56,7 +56,7 @@ export function AcaoMestre() {
   const enviarAgora = () => envio.mutate(undefined, { onSuccess: () => { setTexto(''); limparImagem(); setSilencioso(false) } })
 
   return (
-    <section className="space-y-3 rounded-2xl border bg-card p-4">
+    <section className="space-y-3 rounded-2xl border bg-card p-4 xl:shrink-0">
       <h2 className="text-xl font-bold">Narre a cena</h2>
 
       <div className="flex flex-wrap gap-1.5" role="radiogroup" aria-label="Destinatário">
