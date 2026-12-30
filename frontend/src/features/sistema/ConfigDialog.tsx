@@ -13,6 +13,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { useAcao, useConfig } from '@/hooks/queries'
 import { api } from '@/lib/api'
+import { TEMAS, aplicarTema, temaAtual } from '@/lib/temas'
 import type { Config } from '@/lib/types'
 import { cn } from '@/lib/utils'
 import { Carregando } from '@/components/Carregando'
@@ -30,6 +31,7 @@ function Campo({ id, rotulo, dica, children }: { id: string; rotulo: string; dic
 function Form({ inicial, onFechar }: { inicial: Config; onFechar: () => void }) {
   const [c, setC] = useState(inicial)
   const [chave, setChave] = useState('')
+  const [tema, setTema] = useState(temaAtual)
   const salvar = useAcao(
     () => api.put<Config>('/config', {
       tipo_api: c.tipo_api, modelo: c.modelo, base_url: c.base_url,
@@ -130,6 +132,18 @@ function Form({ inicial, onFechar }: { inicial: Config; onFechar: () => void }) 
           </TabsContent>
 
           <TabsContent value="interface" className="space-y-3">
+            <div className="rounded-lg border p-3">
+              <Campo id="tema" rotulo="Tema" dica="Muda na hora e vale só para este navegador.">
+                <Select value={tema} onValueChange={(v) => { if (v) { setTema(v); aplicarTema(v) } }}>
+                  <SelectTrigger id="tema" className="w-48">
+                    <SelectValue>{(v: string) => TEMAS.find((t) => t.id === v)?.nome ?? v}</SelectValue>
+                  </SelectTrigger>
+                  <SelectContent>
+                    {TEMAS.map((t) => <SelectItem key={t.id} value={t.id}>{t.nome}</SelectItem>)}
+                  </SelectContent>
+                </Select>
+              </Campo>
+            </div>
             <div className="flex items-start justify-between gap-4 rounded-lg border p-3">
               <Label htmlFor="fila-sempre" className="flex-col items-start gap-0.5">
                 <span>Sempre exibir fila de ações</span>

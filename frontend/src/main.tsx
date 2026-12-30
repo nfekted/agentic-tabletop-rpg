@@ -5,6 +5,7 @@ import { toast } from 'sonner'
 import { TooltipProvider } from '@/components/ui/tooltip'
 import { Toaster } from '@/components/ui/sonner'
 import { EventosProvider } from '@/hooks/eventos'
+import { aplicarTema, temaAtual } from '@/lib/temas'
 import App from './App'
 import './index.css'
 
@@ -18,6 +19,8 @@ const queryClient = new QueryClient({
   mutationCache: new MutationCache({ onError: (e) => toast.error(e.message) }),
   defaultOptions: { queries: { retry: 1, refetchOnWindowFocus: true } },
 })
+
+aplicarTema(temaAtual())
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

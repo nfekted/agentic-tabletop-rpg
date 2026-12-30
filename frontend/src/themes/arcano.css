@@ -1,0 +1,41 @@
+/* Tema arcano: noite violeta com dourado. */
+[data-theme='arcano'] {
+    --font-corpo: 'Alegreya Sans', sans-serif;
+    --font-titulo: 'Alegreya SC', serif;
+    --font-mao: 'Caveat Variable', cursive;
+
+    --radius: 0.625rem;
+    --brilho: #2b2150;
+
+    --background: #17122a;
+    --foreground: #efe8ff;
+    --card: #221b3b;
+    --card-foreground: #efe8ff;
+    --popover: #251e40;
+    --popover-foreground: #efe8ff;
+    --primary: #e3b95c;
+    --primary-foreground: #1f1605;
+    --secondary: #30284f;
+    --secondary-foreground: #efe8ff;
+    --muted: #2c2549;
+    --muted-foreground: #b3a8d0;
+    --accent: #3b3162;
+    --accent-foreground: #efe8ff;
+    --destructive: #f0687f;
+    --border: #443768;
+    --input: #534480;
+    --ring: #e3b95c;
+    --chart-1: #e3b95c;
+    --chart-2: #9d86e0;
+    --chart-3: #5fc2a0;
+    --chart-4: #f0687f;
+    --chart-5: #74a8e6;
+    --sidebar: #120e22;
+    --sidebar-foreground: #efe8ff;
+    --sidebar-primary: #e3b95c;
+    --sidebar-primary-foreground: #1f1605;
+    --sidebar-accent: #30284f;
+    --sidebar-accent-foreground: #efe8ff;
+    --sidebar-border: #30284f;
+    --sidebar-ring: #e3b95c;
+}

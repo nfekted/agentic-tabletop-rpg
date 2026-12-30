@@ -1,0 +1,44 @@
+/* Tema padrão: mesa de jogo escura com detalhes em latão.
+   Para criar outro tema: copie este arquivo, troque o seletor e os valores,
+   importe em index.css e registre em lib/temas.ts. */
+:root,
+[data-theme='mesa'] {
+    --font-corpo: 'Alegreya Sans', sans-serif;
+    --font-titulo: 'Alegreya SC', serif;
+    --font-mao: 'Caveat Variable', cursive;
+
+    --radius: 0.625rem;
+    --brilho: #242d29;
+
+    --background: #161b19;
+    --foreground: #ece6d6;
+    --card: #202724;
+    --card-foreground: #ece6d6;
+    --popover: #222a27;
+    --popover-foreground: #ece6d6;
+    --primary: #d9a848;
+    --primary-foreground: #1b1607;
+    --secondary: #2c3531;
+    --secondary-foreground: #ece6d6;
+    --muted: #2a322f;
+    --muted-foreground: #a7b0a9;
+    --accent: #34403b;
+    --accent-foreground: #ece6d6;
+    --destructive: #ea6a5f;
+    --border: #3a443f;
+    --input: #48544e;
+    --ring: #d9a848;
+    --chart-1: #d9a848;
+    --chart-2: #8fa89a;
+    --chart-3: #5fae7d;
+    --chart-4: #ea6a5f;
+    --chart-5: #7fa6c9;
+    --sidebar: #121615;
+    --sidebar-foreground: #ece6d6;
+    --sidebar-primary: #d9a848;
+    --sidebar-primary-foreground: #1b1607;
+    --sidebar-accent: #2c3531;
+    --sidebar-accent-foreground: #ece6d6;
+    --sidebar-border: #2c3531;
+    --sidebar-ring: #d9a848;
+}
