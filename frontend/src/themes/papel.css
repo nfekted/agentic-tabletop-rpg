@@ -1,0 +1,81 @@
+/* Folha de papel: troca os tokens do shadcn dentro dela, então botões, etiquetas
+   e textos se adaptam sozinhos. Fora de @layer para vencer os utilitários de cor. */
+.papel {
+  --card: var(--papel);
+  --card-foreground: var(--tinta);
+  --foreground: var(--tinta);
+  --primary: var(--tinta);
+  --primary-foreground: var(--papel);
+  --secondary: rgb(0 0 0 / 7%);
+  --secondary-foreground: var(--tinta);
+  --muted: rgb(0 0 0 / 8%);
+  --muted-foreground: var(--lapis);
+  --accent: rgb(0 0 0 / 8%);
+  --accent-foreground: var(--tinta);
+  --destructive: var(--carimbo);
+  --border: color-mix(in srgb, var(--lapis) 35%, transparent);
+  --input: var(--lapis);
+  --ring: var(--tinta);
+  --cor-acao: #6f4308;
+  --cor-chamar: #1d6141;
+  --cor-duvida: #1b5384;
+  --cor-privado: #5b3a9e;
+  --ctx-verde: #1f6b3c;
+  --ctx-ambar: #8a5300;
+  --ctx-vermelho: var(--carimbo);
+
+  background-color: var(--papel);
+  color: var(--tinta);
+  color-scheme: light;
+  box-shadow: 0 1px 0 var(--papel-sombra), 0 10px 22px rgb(0 0 0 / 40%);
+}
+
+/* linhas de caderno, a cada 1.75rem (= leading-7); rolam junto com o texto */
+.pautado {
+  background-image: repeating-linear-gradient(transparent 0 calc(1.75rem - 1px), rgb(40 60 110 / 14%) calc(1.75rem - 1px) 1.75rem);
+  background-attachment: local;
+}
+
+/* fita adesiva prendendo a folha */
+.fita {
+  position: absolute;
+  top: -0.6rem;
+  left: 50%;
+  width: 5rem;
+  height: 1.3rem;
+  translate: -50% 0;
+  rotate: -3deg;
+  background: rgb(240 225 170 / 55%);
+}
+
+/* carimbo de condição */
+.carimbo {
+  display: inline-block;
+  border: 2px solid var(--carimbo);
+  border-radius: 4px;
+  padding: 0 0.4rem;
+  color: var(--carimbo);
+  font-family: var(--font-titulo);
+  font-size: 0.85rem;
+  font-weight: 700;
+  rotate: -4deg;
+}
+
+/* barra preenchida a lápis: hachura na cor do status, dividida em dez partes */
+.barra {
+  position: relative;
+  height: 0.7rem;
+  overflow: hidden;
+  border: 1.5px solid var(--muted-foreground);
+  border-radius: 3px;
+}
+.barra > div {
+  height: 100%;
+  background: repeating-linear-gradient(115deg, var(--c) 0 3px, color-mix(in srgb, var(--c) 45%, transparent) 3px 5px);
+}
+.barra::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(90deg, transparent 0 calc(10% - 1px), var(--card) calc(10% - 1px) 10%);
+}

@@ -26,10 +26,10 @@ export function Historico() {
   useEffect(() => { fim.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }) }, [linhas.length])
 
   return (
-    <section className="flex h-full max-h-[32rem] min-h-64 flex-col rounded-2xl border bg-card">
-      <h2 className="border-b p-4 font-semibold">🗒️ Histórico da cena atual</h2>
-      <div className="flex-1 space-y-2 overflow-y-auto p-4">
-        {linhas.length === 0 && <p className="text-sm text-muted-foreground">Nenhum evento ainda nesta rodada.</p>}
+    <section className="papel flex h-full max-h-[32rem] min-h-64 flex-col rounded-sm border-l-[0.8rem] border-l-(--carimbo)">
+      <h2 className="border-b px-5 py-3 text-xl font-bold">Diário da sessão</h2>
+      <div className="pautado flex-1 overflow-y-auto px-5">
+        {linhas.length === 0 && <p className="font-hand text-2xl leading-7 text-muted-foreground">A página ainda está em branco.</p>}
         {linhas.map((bruta, i) => {
           const m = PRIVADA.exec(bruta)
           const ouvintes = m ? m[1].split('|') : null
@@ -39,24 +39,22 @@ export function Historico() {
           const resto = k >= 0 ? linha.slice(k + 1).trim() : linha
           const mestre = autor.startsWith('Mestre')
           return (
-            <div key={i} className={cn('flex', mestre ? 'justify-end' : 'justify-start')}>
-              <div className={cn('max-w-[85%] rounded-2xl px-3 py-2 text-sm', mestre ? 'bg-primary/15' : 'bg-muted')}>
-                <p className="mb-0.5 flex items-center gap-1 text-xs font-semibold text-muted-foreground">
+            <div key={i} className="pb-7">
+                <p className={cn('flex items-center gap-1 font-heading text-base leading-7 font-bold', mestre && 'text-(--carimbo)')}>
                   {autor}
                   {ouvintes && (
-                    <span className="flex items-center gap-0.5 font-normal" title="Só estes jogadores leem esta linha no prompt">
+                    <span className="flex items-center gap-0.5 font-sans text-sm font-normal text-(--cor-privado)" title="Só estes jogadores leem esta linha no prompt">
                       <Lock className="size-3" /> {ouvintes.join(', ')}
                     </span>
                   )}
                 </p>
-                <TaggedText texto={resto} plano={mestre} />
+                <TaggedText texto={resto} plano={mestre} className="block font-hand text-[1.4rem] leading-7" />
                 {podeDesfazer && i === linhas.length - 1 && (
-                  <Button variant="ghost" size="xs" className="mt-1 text-muted-foreground" onClick={reverter}
+                  <Button variant="ghost" size="xs" className="h-7 text-muted-foreground" onClick={reverter}
                     title={mestre ? 'Apaga esta fala do histórico e devolve o texto ao campo de envio.' : 'Apaga esta resposta do histórico e da memória da rodada.'}>
                     <Undo2 /> Desfazer
                   </Button>
                 )}
-              </div>
             </div>
           )
         })}

@@ -10,6 +10,7 @@
 @import "@fontsource-variable/caveat";
 @import "./themes/mesa.css";
 @import "./themes/arcano.css";
+@import "./themes/papel.css";
 
 @custom-variant dark (&:is(.dark *));
 

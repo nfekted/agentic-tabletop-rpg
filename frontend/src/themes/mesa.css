@@ -41,4 +41,20 @@
     --sidebar-accent-foreground: #ece6d6;
     --sidebar-border: #2c3531;
     --sidebar-ring: #d9a848;
+
+    /* papel das fichas e do diário */
+    --papel: #e8dfc8;
+    --papel-sombra: #cbbd97;
+    --tinta: #1d2a4a;
+    --lapis: #55504a;
+    --carimbo: #93261f;
+
+    /* marcas nas falas e na barra de contexto */
+    --cor-acao: #f0cd85;
+    --cor-chamar: #7fd6a8;
+    --cor-duvida: #8cc8f0;
+    --cor-privado: #b79cf0;
+    --ctx-verde: #2ecc71;
+    --ctx-ambar: #f39c12;
+    --ctx-vermelho: #e74c3c;
 }

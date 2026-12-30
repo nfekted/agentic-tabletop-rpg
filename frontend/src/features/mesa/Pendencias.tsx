@@ -1,4 +1,4 @@
-import { Check, Loader2, X } from 'lucide-react'
+import { Check, Loader2, Megaphone, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { filaOcupada, useAcaoMestre, useFila, useSessao } from '@/hooks/queries'
 import { api } from '@/lib/api'
@@ -17,14 +17,15 @@ export function Pendencias() {
   const ocupado = aprovar.isPending || descartar.isPending || filaOcupada(fila)
 
   return (
-    <section className="space-y-3 rounded-2xl border border-dashed border-amber-400/60 bg-amber-400/5 p-4">
-      <h2 className="font-semibold">📣 Chamadas aguardando você</h2>
+    <section className="papel relative max-w-2xl -rotate-[0.3deg] space-y-3 rounded-sm p-4 pt-5">
+      <span className="fita" aria-hidden />
+      <h2 className="flex items-center gap-2 font-bold"><Megaphone className="size-4" /> Chamadas aguardando você</h2>
       {chamadas.map((c) => (
         <div key={c.id} className="space-y-2 border-t pt-3 first:border-0 first:pt-0">
           <p className="text-sm">
             <b>{c.origem}</b> chama <b>{c.destino}</b>:
           </p>
-          <blockquote className="border-l-2 border-amber-400/60 pl-3 text-sm">{c.mensagem}</blockquote>
+          <blockquote className="border-l-2 pl-3 font-hand text-2xl leading-7">{c.mensagem}</blockquote>
           {!c.presentes.includes(c.destino) && (
             <p className="text-xs text-muted-foreground">{c.destino} não está nesta cena: acionar o inclui nela.</p>
           )}

@@ -5,7 +5,7 @@ import { TaggedText } from '@/components/TaggedText'
 import type { Fala } from '@/lib/types'
 import { cn } from '@/lib/utils'
 
-// Balão da última fala: cinza = aprovada, âmbar tracejado = aguardando aprovação, roxo = pensamento privado.
+// Balão da última fala: cheio = aprovada, tracejado = aguardando aprovação, pontilhado roxo = pensamento privado.
 export function Balao({ fala, nome, compacto }: { fala?: Fala; nome?: string; compacto?: boolean }) {
   const [fechada, setFechada] = useState<number | null>(null)
   const [info, setInfo] = useState(false)
@@ -22,16 +22,16 @@ export function Balao({ fala, nome, compacto }: { fala?: Fala; nome?: string; co
     )
 
   const estilo = fala.privado
-    ? 'border-violet-500/60 bg-violet-500/10 italic'
+    ? 'rounded-3xl border-2 border-dotted border-(--cor-privado) bg-card italic'
     : fala.aprovada
-      ? 'border-border bg-muted/60'
-      : 'border-dashed border-amber-400/70 bg-amber-400/10'
+      ? 'border-border bg-card'
+      : 'border-2 border-dashed border-primary/70 bg-card'
 
   return (
     <div>
       <div
         className={cn(
-          'relative max-h-48 overflow-y-auto rounded-xl border px-2.5 py-2 pr-10 text-[13px] leading-snug',
+          'relative max-h-48 overflow-y-auto rounded-2xl rounded-bl-sm border px-3 py-2 pr-11 text-sm leading-snug shadow-md',
           compacto && 'max-h-32 text-xs',
           estilo,
         )}
@@ -39,7 +39,7 @@ export function Balao({ fala, nome, compacto }: { fala?: Fala; nome?: string; co
         {nome && (
           <button
             onClick={() => setInfo(true)}
-            className="absolute top-1 right-5 rounded p-0.5 text-sky-400 hover:text-sky-300"
+            className="absolute top-1 right-5 rounded p-0.5 text-(--cor-duvida) hover:brightness-125"
             aria-label="Detalhar habilidades e itens citados"
             title="Detalhar habilidades e itens citados"
           >
@@ -56,9 +56,9 @@ export function Balao({ fala, nome, compacto }: { fala?: Fala; nome?: string; co
         <TaggedText texto={fala.texto} />
       </div>
       {info && nome && <DetalhesDialog nome={nome} texto={fala.texto} onFechar={() => setInfo(false)} />}
-      {fala.privado && <p className="mt-0.5 text-[11px] text-violet-300">💭 pensamento privado — só o mestre vê</p>}
+      {fala.privado && <p className="mt-0.5 text-[11px] text-(--cor-privado)">pensamento privado — só o mestre vê</p>}
       {!fala.privado && !fala.aprovada && (
-        <p className="mt-0.5 text-[11px] text-amber-300">⏳ aguardando aprovação do mestre</p>
+        <p className="mt-0.5 text-[11px] text-primary">aguardando aprovação do mestre</p>
       )}
     </div>
   )

@@ -2,7 +2,7 @@ import { Brain } from 'lucide-react'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import type { Contexto } from '@/lib/types'
 
-const CORES = { verde: '#2ecc71', ambar: '#f39c12', vermelho: '#e74c3c' }
+const CORES = { verde: 'var(--ctx-verde)', ambar: 'var(--ctx-ambar)', vermelho: 'var(--ctx-vermelho)' }
 const NOMES: Record<string, string> = {
   memoria: 'memória', ficha: 'ficha', regras: 'regras', base: 'prompt base', turno: 'histórico+instrução',
 }

@@ -13,9 +13,9 @@ import { IMAGENS_ACEITAS, cn } from '@/lib/utils'
 
 type Modo = 'todos' | 'especificos' | 'privada'
 const MODOS: { id: Modo; rotulo: string; dica: string }[] = [
-  { id: 'todos', rotulo: 'Todos (público)', dica: 'A mesa toda ouve e todos respondem.' },
-  { id: 'especificos', rotulo: 'Jogadores específicos', dica: 'A mesa toda ouve, mas só os escolhidos respondem, na ordem marcada.' },
-  { id: 'privada', rotulo: 'Cena privada', dica: 'Só os selecionados ouvem, lembram e respondem.' },
+  { id: 'todos', rotulo: 'A mesa toda', dica: 'A mesa toda ouve e todos respondem.' },
+  { id: 'especificos', rotulo: 'Escolher quem responde', dica: 'A mesa toda ouve, mas só os escolhidos respondem, na ordem marcada.' },
+  { id: 'privada', rotulo: 'Sussurro privado', dica: 'Só os selecionados ouvem, lembram e respondem.' },
 ]
 
 async function enviar(modo: Modo, texto: string, alvos: string[], imagem: File | null, silencioso: boolean) {
@@ -56,7 +56,7 @@ export function AcaoMestre() {
 
   return (
     <section className="space-y-3 rounded-2xl border bg-card p-4">
-      <h2 className="font-semibold">🎲 Ação do mestre</h2>
+      <h2 className="text-xl font-bold">Narre a cena</h2>
 
       <div className="flex flex-wrap gap-1.5" role="radiogroup" aria-label="Destinatário">
         {MODOS.map((m) => (
@@ -103,8 +103,9 @@ export function AcaoMestre() {
         value={texto}
         onChange={(e) => setTexto(e.target.value)}
         onKeyDown={(e) => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey) && podeEnviar) enviarAgora() }}
-        placeholder="O que o mestre diz ou descreve? (Ctrl+Enter envia)"
+        placeholder="O que o mestre descreve? (Ctrl+Enter envia)"
         rows={4}
+        className="papel pautado min-h-32 rounded-sm border-0 px-4 py-0 font-hand text-2xl leading-7 md:text-2xl"
         disabled={envio.isPending}
       />
 
@@ -139,7 +140,7 @@ export function AcaoMestre() {
         </label>
         <Button disabled={!podeEnviar} onClick={enviarAgora}>
           {envio.isPending || fila?.status === 'rodando' || fila?.status === 'aguardando_limite' ? <Loader2 className="animate-spin" /> : <Send />}
-          {envio.isPending ? 'Enviando…' : emFila ? 'Fila em andamento' : silencioso ? 'Registrar' : 'Enviar'}
+          {envio.isPending ? 'Enviando…' : emFila ? 'Fila em andamento' : silencioso ? 'Registrar' : 'Narrar'}
         </Button>
       </div>
       {pensando.size > 0 && (

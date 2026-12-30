@@ -1,6 +1,8 @@
-import { Brain } from 'lucide-react'
+import { Brain, CircleHelp, Megaphone, Swords } from 'lucide-react'
 import { parseTags } from '@/lib/tags'
 import { cn } from '@/lib/utils'
+
+const icone = 'mr-1.5 inline size-3.5 align-[-0.125em]'
 
 // Renderiza uma resposta de agente com as tags ([fala], [acao]...) já formatadas.
 export function TaggedText({ texto, className, plano }: { texto: string; className?: string; plano?: boolean }) {
@@ -11,13 +13,28 @@ export function TaggedText({ texto, className, plano }: { texto: string; classNa
       {segs.map((s, i) => {
         if (s.tipo === 'pensamento')
           return (
-            <em key={i} className="flex items-start gap-1.5 text-[#a0aec0]">
-              <Brain className="mt-0.5 size-3.5 shrink-0" aria-label="Pensamento" /> <span>{s.texto}</span>
+            <em key={i} className="block text-muted-foreground">
+              <Brain className={icone} aria-label="Pensamento" />{s.texto}
             </em>
           )
-        if (s.tipo === 'acao') return <em key={i} className="block text-amber-200/90">⚔️ {s.texto}</em>
-        if (s.tipo === 'chamar') return <span key={i} className="block text-emerald-300">📣 {s.texto}</span>
-        if (s.tipo === 'duvida') return <span key={i} className="block text-sky-300">❓ {s.texto}</span>
+        if (s.tipo === 'acao')
+          return (
+            <em key={i} className="block text-(--cor-acao)">
+              <Swords className={icone} aria-label="Ação" />{s.texto}
+            </em>
+          )
+        if (s.tipo === 'chamar')
+          return (
+            <span key={i} className="block text-(--cor-chamar)">
+              <Megaphone className={icone} aria-label="Chamada" />{s.texto}
+            </span>
+          )
+        if (s.tipo === 'duvida')
+          return (
+            <span key={i} className="block text-(--cor-duvida)">
+              <CircleHelp className={icone} aria-label="Pergunta" />{s.texto}
+            </span>
+          )
         return <span key={i} className="block">“{s.texto}”</span>
       })}
     </span>
