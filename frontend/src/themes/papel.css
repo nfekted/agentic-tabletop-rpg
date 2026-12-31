@@ -128,3 +128,52 @@ input.circulo {
 .miniatura {
   filter: drop-shadow(0 4px 0 var(--papel-sombra)) drop-shadow(0 6px 5px rgb(0 0 0 / 55%));
 }
+
+/* prancheta de madeira com presilha de metal e a folha do cadastro */
+.prancheta {
+  position: relative;
+  margin-top: 0.5rem;
+  padding: 1.6rem 0.8rem 0.8rem;
+  border-radius: 10px;
+  background: repeating-linear-gradient(92deg, rgb(0 0 0 / 0%) 0 14px, rgb(0 0 0 / 7%) 14px 17px), #8b5e3a;
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 35%), 0 6px 14px rgb(0 0 0 / 30%);
+}
+.prancheta .presilha {
+  position: absolute;
+  top: -0.4rem;
+  left: 50%;
+  z-index: 1;
+  width: 9rem;
+  height: 1.9rem;
+  translate: -50% 0;
+  border-radius: 8px 8px 4px 4px;
+  background: linear-gradient(#e8e8e6, #9d9d9b 55%, #c9c9c7);
+  box-shadow: 0 3px 5px rgb(0 0 0 / 40%);
+}
+.prancheta .presilha::after {
+  content: '';
+  position: absolute;
+  top: 0.45rem;
+  left: 50%;
+  width: 0.7rem;
+  height: 0.7rem;
+  translate: -50% 0;
+  border-radius: 50%;
+  background: #5f5f5d;
+}
+.prancheta .folha {
+  padding: 1.5rem 1.25rem 1.25rem;
+  background-color: var(--papel);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 35%);
+}
+.prancheta textarea {
+  display: block;
+  min-height: 1.75rem;
+  border-width: 0;
+  border-radius: 0;
+  padding: 0 0.25rem;
+  resize: none;
+}
+.prancheta textarea:focus-visible {
+  box-shadow: 0 1.5px 0 var(--tinta);
+}

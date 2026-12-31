@@ -15,16 +15,10 @@ import { CamposFixos, type Campo } from './CamposFixos'
 import { HabilidadesEditor } from './HabilidadesEditor'
 import { ItensEditor } from './ItensEditor'
 import { ListaNomeValor } from './ListaNomeValor'
+import { Prancheta } from './Prancheta'
 import { AtributosValores, AvisoSemPadrao, StatusValores } from './ValoresPadrao'
 import { Carregando } from '@/components/Carregando'
 
-const CAMPOS_BASE: Campo[] = [
-  { chave: 'nome', rotulo: 'Nome', dica: 'Nome do personagem' },
-  { chave: 'classe', rotulo: 'Classe', dica: 'Ex.: Guerreiro, Mago, Ladino' },
-  { chave: 'passado_origem', rotulo: 'Passado/Origem', dica: 'Uma frase sobre quem ele é e sua motivação' },
-  { chave: 'detalhes_adicionais', rotulo: 'Detalhes adicionais', dica: 'Idade, aparência e outras características', multilinha: true },
-  { chave: 'missoes_anteriores', rotulo: 'Missões anteriores', dica: 'Resumo das missões passadas (o “Encerrar mesa” acrescenta aqui)', multilinha: true },
-]
 const CAMPOS_PERSONALIDADE: Campo[] = [
   { chave: 'tratamento_personalidade', rotulo: 'Tratamento/Personalidade', dica: 'Como interage com os outros. Ex.: tímido, mas valente' },
   { chave: 'medos_gatilhos', rotulo: 'Medos/Gatilhos', dica: 'Fobias, traumas, o que tira o personagem do sério' },
@@ -72,7 +66,7 @@ export function FichaForm({ inicial, nome, aba, onFechar, rascunho }: {
           <TabsTrigger value="personalidade" className={SEPARADOR}>Personalidade</TabsTrigger>
         </TabsList>
         <TabsContent value="base" className="pt-2">
-          <CamposFixos campos={CAMPOS_BASE} valores={f.base} onChange={(v) => setF({ ...f, base: v as Ficha['base'] })} />
+          <Prancheta nome={nome} valores={f.base} onChange={(base) => setF({ ...f, base })} />
         </TabsContent>
         <TabsContent value="status" className="pt-2">
           {semPadrao ? <AvisoSemPadrao /> : <StatusValores status={f.status} onChange={(status) => setF({ ...f, status })} />}
