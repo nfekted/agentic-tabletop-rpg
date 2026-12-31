@@ -1,17 +1,8 @@
 /* Tema taverna: tábuas de madeira, pergaminho, cobre e lacre. */
 
-/* a Kalam é bem maior que a Caveat; o size-adjust mantém os textos no mesmo espaço */
-@font-face {
-    font-family: 'Pena';
-    src: url('@fontsource/kalam/files/kalam-latin-400-normal.woff2') format('woff2');
-    size-adjust: 82%;
-    font-display: swap;
-}
-
 [data-theme='taverna'] {
     --font-corpo: 'Alegreya Variable', serif;
     --font-titulo: 'Grenze Gotisch Variable', serif;
-    --font-mao: 'Pena', cursive;
 
     --radius: 0.25rem;
     --brilho: #5a3216;

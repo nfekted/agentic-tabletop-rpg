@@ -13,7 +13,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { useAcao, useConfig } from '@/hooks/queries'
 import { api } from '@/lib/api'
-import { TEMAS, aplicarTema, temaAtual } from '@/lib/temas'
+import { LETRAS, TEMAS, aplicarLetra, aplicarTema, letraAtual, temaAtual } from '@/lib/temas'
 import type { Config } from '@/lib/types'
 import { cn } from '@/lib/utils'
 import { Carregando } from '@/components/Carregando'
@@ -32,6 +32,7 @@ function Form({ inicial, onFechar }: { inicial: Config; onFechar: () => void }) 
   const [c, setC] = useState(inicial)
   const [chave, setChave] = useState('')
   const [tema, setTema] = useState(temaAtual)
+  const [letra, setLetra] = useState(letraAtual)
   const salvar = useAcao(
     () => api.put<Config>('/config', {
       tipo_api: c.tipo_api, modelo: c.modelo, base_url: c.base_url,
@@ -143,6 +144,22 @@ function Form({ inicial, onFechar }: { inicial: Config; onFechar: () => void }) 
                   </SelectContent>
                 </Select>
               </Campo>
+            </div>
+            <div className="flex flex-col gap-4 rounded-lg border p-3 sm:flex-row sm:items-center">
+              <Campo id="letra" rotulo="Letra das fichas e do diário" dica="Muda na hora e vale só para este navegador.">
+                <Select value={letra} onValueChange={(v) => { if (v) { setLetra(v); aplicarLetra(v) } }}>
+                  <SelectTrigger id="letra" className="w-48">
+                    <SelectValue>{(v: string) => LETRAS.find((l) => l.id === v)?.nome ?? v}</SelectValue>
+                  </SelectTrigger>
+                  <SelectContent>
+                    {LETRAS.map((l) => <SelectItem key={l.id} value={l.id}>{l.nome}</SelectItem>)}
+                  </SelectContent>
+                </Select>
+              </Campo>
+              <div className="papel flex-1 rounded-sm px-4 py-2 font-hand text-2xl leading-7">
+                <p className="text-3xl font-bold">Arthur Vance</p>
+                <p>A porta range e um vento frio sobe pela escada. PV 17/17, três moedas.</p>
+              </div>
             </div>
             <div className="flex items-start justify-between gap-4 rounded-lg border p-3">
               <Label htmlFor="fila-sempre" className="flex-col items-start gap-0.5">

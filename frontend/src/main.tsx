@@ -5,7 +5,7 @@ import { toast } from 'sonner'
 import { TooltipProvider } from '@/components/ui/tooltip'
 import { Toaster } from '@/components/ui/sonner'
 import { EventosProvider } from '@/hooks/eventos'
-import { aplicarTema, temaAtual } from '@/lib/temas'
+import { aplicarLetra, aplicarTema, letraAtual, temaAtual } from '@/lib/temas'
 import App from './App'
 import './index.css'
 
@@ -21,6 +21,7 @@ const queryClient = new QueryClient({
 })
 
 aplicarTema(temaAtual())
+aplicarLetra(letraAtual())
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

@@ -1,0 +1,11 @@
+/* Letra "de caneta" (fichas, diário e anotações), escolhida em Ajustes e válida para todos os temas.
+   O size-adjust deixa as três ocupando quase o mesmo espaço. */
+@font-face { font-family: 'Mao Patrick'; src: url('@fontsource/patrick-hand/files/patrick-hand-latin-400-normal.woff2') format('woff2'); size-adjust: 88%; font-display: swap; }
+@font-face { font-family: 'Mao Kalam'; src: url('@fontsource/kalam/files/kalam-latin-400-normal.woff2') format('woff2'); size-adjust: 82%; font-display: swap; }
+@font-face { font-family: 'Mao Kalam'; font-weight: 700; src: url('@fontsource/kalam/files/kalam-latin-700-normal.woff2') format('woff2'); size-adjust: 82%; font-display: swap; }
+@font-face { font-family: 'Mao Alegreya'; src: url('@fontsource/alegreya-sans/files/alegreya-sans-latin-400-normal.woff2') format('woff2'); size-adjust: 90%; font-display: swap; }
+@font-face { font-family: 'Mao Alegreya'; font-weight: 700; src: url('@fontsource/alegreya-sans/files/alegreya-sans-latin-700-normal.woff2') format('woff2'); size-adjust: 90%; font-display: swap; }
+
+html { --font-mao: 'Mao Patrick', cursive; }
+html[data-letra='kalam'] { --font-mao: 'Mao Kalam', cursive; }
+html[data-letra='alegreya'] { --font-mao: 'Mao Alegreya', sans-serif; }

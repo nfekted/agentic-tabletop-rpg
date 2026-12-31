@@ -16,3 +16,20 @@ export function aplicarTema(id: string) {
   localStorage.setItem(CHAVE, id)
   document.documentElement.dataset.theme = id
 }
+
+// Letra "de caneta"; as fontes de cada uma estão em themes/letra.css.
+export const LETRAS = [
+  { id: 'patrick', nome: 'Patrick Hand' },
+  { id: 'kalam', nome: 'Kalam' },
+  { id: 'alegreya', nome: 'Alegreya Sans' },
+]
+
+export const letraAtual = () => {
+  const salvo = localStorage.getItem('letra')
+  return LETRAS.some((l) => l.id === salvo) ? salvo! : LETRAS[0].id
+}
+
+export function aplicarLetra(id: string) {
+  localStorage.setItem('letra', id)
+  document.documentElement.dataset.letra = id
+}
