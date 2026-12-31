@@ -183,6 +183,7 @@ export function TurnoView() {
           onRedimensionar={(pid, tamanho) => run(() => api.put(`/turno/participantes/${pid}/tamanho`, tamanho))}
           onCriarArea={(area) => run(() => api.post('/turno/areas', area))}
           onExcluirArea={(id) => run(() => api.del(`/turno/areas/${id}`))}
+          onParedesArea={(id, paredes) => run(() => api.put(`/turno/areas/${id}/paredes`, { paredes }))}
           obstaculos={t.obstaculos}
           onCriarObstaculo={(o) => run(() => api.post('/turno/obstaculos', o))}
           onExcluirObstaculo={(id) => run(() => api.del(`/turno/obstaculos/${id}`))}

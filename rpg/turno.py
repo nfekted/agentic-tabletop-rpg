@@ -246,7 +246,7 @@ def excluir_mapa() -> bool:
     return True
 
 
-def adicionar_area(nome: str, x: int, y: int, largura: int, altura: int) -> str | None:
+def adicionar_area(nome: str, x: int, y: int, largura: int, altura: int, paredes: bool = True) -> str | None:
     nome = nome.strip()
     dados = carregar_turno()
     if not dados:
@@ -264,9 +264,20 @@ def adicionar_area(nome: str, x: int, y: int, largura: int, altura: int) -> str 
         raise ValueError(f"A área sobrepõe \"{outra['nome']}\".")
 
     area_id = f"area_{uuid.uuid4().hex[:6]}"
-    dados["areas"].append({"id": area_id, "nome": nome, **ret})
+    dados["areas"].append({"id": area_id, "nome": nome, "paredes": paredes, **ret})
     salvar_turno(dados)
     return area_id
+
+
+def definir_paredes(area_id: str, paredes: bool) -> bool:
+    """Só muda a vista 2.5D: se a área aparece como cômodo ou como lugar aberto."""
+    dados = carregar_turno()
+    area = next((a for a in dados["areas"] if a["id"] == area_id), None) if dados else None
+    if not area:
+        return False
+    area["paredes"] = paredes
+    salvar_turno(dados)
+    return True
 
 
 def remover_area(area_id: str) -> bool:

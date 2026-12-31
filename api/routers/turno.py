@@ -28,6 +28,11 @@ class AreaIn(BaseModel):
     y: int
     largura: int
     altura: int
+    paredes: bool = True
+
+
+class ParedesIn(BaseModel):
+    paredes: bool
 
 
 class ObstaculoIn(BaseModel):
@@ -238,9 +243,18 @@ def criar_area(body: AreaIn):
     with trava_turno():
         _exigir_ativo()
         try:
-            t.adicionar_area(body.nome, body.x, body.y, body.largura, body.altura)
+            t.adicionar_area(body.nome, body.x, body.y, body.largura, body.altura, body.paredes)
         except ValueError as e:
             raise HTTPException(400, str(e))
+        return _estado()
+
+
+@router.put("/turno/areas/{area_id}/paredes")
+def definir_paredes(area_id: str, body: ParedesIn):
+    with trava_turno():
+        _exigir_ativo()
+        if not t.definir_paredes(area_id, body.paredes):
+            raise HTTPException(404, "Área não encontrada.")
         return _estado()
 
 

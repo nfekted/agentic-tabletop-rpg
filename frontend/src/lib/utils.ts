@@ -16,3 +16,7 @@ export const semAcento = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '
 export const semTxt = (nome: string) => nome.replace(/\.txt$/, '')
 
 export const IMAGENS_ACEITAS = 'image/png,image/jpeg,image/webp'
+
+// Na vista 2.5D: o nome sugere se a área é um lugar aberto; a marca feita na área, quando existe, manda.
+export const semParedesPeloNome = (nome: string) => /rua|p[áa]tio|jardim|quintal|floresta|mata|pra[çc]a|estrada|campo/i.test(nome)
+export const temParedes = (a: { nome: string; paredes?: boolean }) => a.paredes ?? !semParedesPeloNome(a.nome)

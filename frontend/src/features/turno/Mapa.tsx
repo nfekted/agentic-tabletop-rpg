@@ -1,15 +1,16 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import {
   DndContext, DragOverlay, PointerSensor, pointerWithin, useDraggable, useDroppable, useSensor, useSensors,
   type DragEndEvent, type DragMoveEvent, type DragStartEvent,
 } from '@dnd-kit/core'
-import { ImagePlus, Map as MapaIcone, PencilRuler, Trash2, X } from 'lucide-react'
+import { BrickWall, ImagePlus, Map as MapaIcone, PencilRuler, Trash2, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { gsap, useAoMudar } from '@/lib/animacao'
 import { imagemMapaUrl } from '@/lib/api'
 import type { AjusteImagem, GradeMapa, Pos, Tamanho, TurnoArea, TurnoMapa, TurnoObstaculo } from '@/lib/types'
-import { cn } from '@/lib/utils'
+import { cn, semParedesPeloNome, temParedes } from '@/lib/utils'
+import { Mapa25D } from './Mapa25D'
 import { CardParticipante, Icone, type Part } from './Participante'
 
 const CELULA = 48 // px
@@ -47,6 +48,27 @@ const retDe = (p: Part): Ret | null => (p.pos ? { ...p.pos, ...p.tamanho } : nul
 const grande = (p: Part) => p.tamanho.largura > 1 || p.tamanho.altura > 1
 const pxRet = (r: Ret): React.CSSProperties =>
   ({ left: r.x * CELULA, top: r.y * CELULA, width: r.largura * CELULA, height: r.altura * CELULA })
+
+// Camadas do fundo: as linhas da grade (por cima) e a imagem; sem imagem, só as linhas, como sempre.
+function fundoDe(mapa: TurnoMapa): { className: string; style: React.CSSProperties } {
+  const imagem = mapa.imagem_v ? imagemMapaUrl(mapa.imagem_v) : null
+  const linha = (dir: string) => [`linear-gradient(to ${dir}, currentColor 1px, transparent 1px)`, `${CELULA}px ${CELULA}px`, 'repeat', '0 0']
+  const camadas = [
+    ...(!imagem || mapa.grade !== 'oculta' ? [linha('right'), linha('bottom')] : []),
+    ...(imagem ? [[`url("${imagem}")`, TAMANHO_IMAGEM[mapa.ajuste], 'no-repeat', 'center']] : []),
+  ]
+  const camada = (i: number) => camadas.map((c) => c[i]).join(', ') || undefined
+  return {
+    className: imagem ? COR_LINHAS[mapa.grade] : 'text-muted-foreground/15',
+    style: {
+      backgroundImage: camada(0),
+      backgroundSize: camada(1),
+      backgroundRepeat: camada(2),
+      backgroundPosition: camada(3),
+      boxShadow: imagem && mapa.grade === 'oculta' ? undefined : 'inset -1px -1px 0 currentColor',
+    },
+  }
+}
 
 function CriarMapa({ onCriar }: { onCriar: (largura: number, altura: number) => void }) {
   const [largura, setLargura] = useState('20')
@@ -108,36 +130,27 @@ function RetPrevia({ r, invalido }: { r: Ret; invalido: boolean }) {
   )
 }
 
-function Grade({ mapa, areas, obstaculos, grade, alvo, alvoLivre, editando, pendente, motivo, onDesenhar, onExcluirArea, onExcluirObstaculo, children }: {
+function Grade({ mapa, areas, obstaculos, grade, alvo, alvoLivre, editando, pendente, motivo, onDesenhar, onExcluirArea, onExcluirObstaculo, onParedesArea, children }: {
   mapa: TurnoMapa; areas: TurnoArea[]; obstaculos: TurnoObstaculo[]; grade: React.RefObject<HTMLDivElement | null>
   alvo: Ret | null; alvoLivre: boolean
   editando: boolean; pendente: Ret | null; motivo: (r: Ret) => string | null; onDesenhar: (r: Ret) => void
   onExcluirArea: (id: string) => void; onExcluirObstaculo: (id: string) => void
+  onParedesArea: (id: string, paredes: boolean) => void
   children: React.ReactNode
 }) {
   const { setNodeRef } = useDroppable({ id: 'mapa' })
   const imagem = mapa.imagem_v ? imagemMapaUrl(mapa.imagem_v) : null
-  // Camadas do fundo: as linhas da grade (por cima) e a imagem; sem imagem, só as linhas, como sempre.
-  const linha = (dir: string) => [`linear-gradient(to ${dir}, currentColor 1px, transparent 1px)`, `${CELULA}px ${CELULA}px`, 'repeat', '0 0']
-  const camadas = [
-    ...(!imagem || mapa.grade !== 'oculta' ? [linha('right'), linha('bottom')] : []),
-    ...(imagem ? [[`url("${imagem}")`, TAMANHO_IMAGEM[mapa.ajuste], 'no-repeat', 'center']] : []),
-  ]
-  const camada = (i: number) => camadas.map((c) => c[i]).join(', ') || undefined
+  const fundo = fundoDe(mapa)
   return (
     <div ref={setNodeRef} className={cn('moldura mx-auto max-h-[70vh] w-fit max-w-full overflow-auto bg-card p-2', editando && 'border-primary')}>
       <div
         ref={grade}
-        className={cn('relative grid overflow-hidden', imagem ? COR_LINHAS[mapa.grade] : 'text-muted-foreground/15')}
+        className={cn('relative grid overflow-hidden', fundo.className)}
         style={{
           gridTemplateColumns: `repeat(${mapa.largura}, ${CELULA}px)`,
           gridTemplateRows: `repeat(${mapa.altura}, ${CELULA}px)`,
           width: mapa.largura * CELULA,
-          backgroundImage: camada(0),
-          backgroundSize: camada(1),
-          backgroundRepeat: camada(2),
-          backgroundPosition: camada(3),
-          boxShadow: imagem && mapa.grade === 'oculta' ? undefined : 'inset -1px -1px 0 currentColor',
+          ...fundo.style,
         }}
       >
         {areas.map((a, i) => (
@@ -147,10 +160,17 @@ function Grade({ mapa, areas, obstaculos, grade, alvo, alvoLivre, editando, pend
             style={{ gridColumn: `${a.x + 1} / span ${a.largura}`, gridRow: `${a.y + 1} / span ${a.altura}` }}>
             <span className={cn('truncate', imagem && 'rounded bg-card/80 px-0.5 py-px')}>{a.nome}</span>
             {editando && (
-              <button onClick={() => onExcluirArea(a.id)} aria-label={`Excluir área ${a.nome}`} title={`Excluir área ${a.nome}`}
-                className="pointer-events-auto relative z-40 rounded bg-card/80 p-0.5 text-muted-foreground hover:text-destructive">
-                <Trash2 className="size-3.5" />
-              </button>
+              <span className="flex gap-0.5">
+                <button onClick={() => onParedesArea(a.id, !temParedes(a))} aria-pressed={temParedes(a)} aria-label={`Paredes em ${a.nome}`}
+                  title={temParedes(a) ? 'Com paredes na 2.5D (clique para tirar)' : 'Sem paredes na 2.5D (clique para pôr)'}
+                  className={cn('pointer-events-auto relative z-40 rounded p-0.5', temParedes(a) ? 'bg-primary text-primary-foreground' : 'bg-card/80 text-muted-foreground hover:text-foreground')}>
+                  <BrickWall className="size-3.5" />
+                </button>
+                <button onClick={() => onExcluirArea(a.id)} aria-label={`Excluir área ${a.nome}`} title={`Excluir área ${a.nome}`}
+                  className="pointer-events-auto relative z-40 rounded bg-card/80 p-0.5 text-muted-foreground hover:text-destructive">
+                  <Trash2 className="size-3.5" />
+                </button>
+              </span>
             )}
           </div>
         ))}
@@ -196,18 +216,26 @@ function ForaDoMapa({ vazio, children }: { vazio: boolean; children: React.React
 }
 
 function NomearRet({ r, ferramenta, problema, onCriar, onCancelar }: {
-  r: Ret; ferramenta: Ferramenta; problema: string | null; onCriar: (nome: string) => void; onCancelar: () => void
+  r: Ret; ferramenta: Ferramenta; problema: string | null; onCriar: (nome: string, paredes: boolean) => void; onCancelar: () => void
 }) {
   const [nome, setNome] = useState('')
   const area = ferramenta === 'area'
+  const [marcado, setMarcado] = useState<boolean | null>(null) // null: segue a sugestão do nome
+  const paredes = marcado ?? !semParedesPeloNome(nome)
   const ok = (!area || !!nome.trim()) && !problema
   return (
     <div className="flex flex-wrap items-center gap-1.5 rounded-xl border bg-card p-2 text-sm">
       <span className="text-muted-foreground">{area ? 'Nova área' : 'Novo obstáculo'} {r.largura} × {r.altura}:</span>
       <Input autoFocus value={nome} onChange={(e) => setNome(e.target.value)} className="w-56"
         placeholder={area ? 'Nome (Entrada, Salão…)' : 'Nome opcional (Armário, Mesa…)'}
-        onKeyDown={(e) => { if (e.key === 'Enter' && ok) onCriar(nome.trim()); if (e.key === 'Escape') onCancelar() }} />
-      <Button size="sm" disabled={!ok} onClick={() => onCriar(nome.trim())}>Criar</Button>
+        onKeyDown={(e) => { if (e.key === 'Enter' && ok) onCriar(nome.trim(), paredes); if (e.key === 'Escape') onCancelar() }} />
+      {area && (
+        <label className="flex items-center gap-1.5">
+          <input type="checkbox" checked={paredes} onChange={(e) => setMarcado(e.target.checked)} />
+          Com paredes
+        </label>
+      )}
+      <Button size="sm" disabled={!ok} onClick={() => onCriar(nome.trim(), paredes)}>Criar</Button>
       <Button size="sm" variant="outline" onClick={onCancelar}>Cancelar</Button>
       {problema && <span className="text-xs text-destructive">{problema}</span>}
     </div>
@@ -287,7 +315,7 @@ function FundoControles({ mapa, vazio, onRedimensionar, onAparencia, onEnviarIma
 export function Mapa({
   mapa, areas, obstaculos, participantes, acoes, onCriarMapa, onExcluirMapa, onRedimensionarMapa, onAparencia,
   onEnviarImagem, onRemoverImagem, onPosicionar, onRedimensionar,
-  onCriarArea, onExcluirArea, onCriarObstaculo, onExcluirObstaculo,
+  onCriarArea, onExcluirArea, onParedesArea, onCriarObstaculo, onExcluirObstaculo,
 }: {
   mapa: TurnoMapa | null
   areas: TurnoArea[]
@@ -302,13 +330,23 @@ export function Mapa({
   onRemoverImagem: () => void
   onPosicionar: (participanteId: string, pos: Pos | null) => void
   onRedimensionar: (participanteId: string, tamanho: Tamanho) => void
-  onCriarArea: (area: Ret & { nome: string }) => void
+  onCriarArea: (area: Ret & { nome: string; paredes: boolean }) => void
+  onParedesArea: (id: string, paredes: boolean) => void
   onExcluirArea: (id: string) => void
   onCriarObstaculo: (obstaculo: Ret & { nome: string }) => void
   onExcluirObstaculo: (id: string) => void
 }) {
   const sensors = useSensors(useSensor(PointerSensor, { activationConstraint: { distance: 6 } }))
   const grade = useRef<HTMLDivElement>(null)
+  const chao = useRef<((x: number, y: number) => Pos) | null>(null) // só na vista 2.5D
+  const pegaChao = useRef<Pos>({ x: 0, y: 0 }) // ponto do chão inclinado em que o arrasto começou
+  // posição real do ponteiro: o delta do dnd-kit soma a rolagem da página e erra o alvo quando ela rola
+  const ponteiro = useRef<Pos>({ x: 0, y: 0 })
+  useEffect(() => {
+    const seguir = (e: PointerEvent) => { ponteiro.current = { x: e.clientX, y: e.clientY } }
+    window.addEventListener('pointermove', seguir, true)
+    return () => window.removeEventListener('pointermove', seguir, true)
+  }, [])
   const [abertos, setAbertos] = useState<Set<string>>(new Set())
   const [confirmando, setConfirmando] = useState(false)
   const [arrastando, setArrastando] = useState<Part | null>(null)
@@ -317,6 +355,9 @@ export function Mapa({
   const [editando, setEditando] = useState(false)
   const [pendente, setPendente] = useState<Ret | null>(null)
   const [ferramenta, setFerramenta] = useState<Ferramenta>('area')
+  // vista 2D ou 2.5D, lembrada no navegador; a edição é sempre em 2D
+  const [vista, setVista] = useState(() => (localStorage.getItem('mapa-vista') === '2.5d' ? '2.5d' : '2d'))
+  const inclinada = vista === '2.5d' && !editando
 
   const suaVez = (p: Part) => acoes.emAndamento && !!p.ordem && p.ordem === acoes.ordemAtual
   const vezId = participantes.find(suaVez)?.id ?? null
@@ -368,6 +409,7 @@ export function Mapa({
     // Token grande: mantém sob o ponteiro a célula em que ele foi pego (ex.: o canto de baixo).
     const r = e.active.rect.current.initial
     const ini = e.activatorEvent as PointerEvent
+    if (inclinada && chao.current) pegaChao.current = chao.current(ini.clientX, ini.clientY)
     pega.current = p?.pos && r
       ? {
         x: Math.max(0, Math.min(p.tamanho.largura - 1, Math.floor((ini.clientX - r.left) / CELULA))),
@@ -381,10 +423,17 @@ export function Mapa({
     const el = grade.current
     const p = participantes.find((q) => q.id === e.active.id)
     if (!mapa || !el || !p || e.over?.id !== 'mapa') return null
-    const ini = e.activatorEvent as PointerEvent
+    const { x: px, y: py } = ponteiro.current
+    if (inclinada && chao.current) {
+      const ate = chao.current(px, py)
+      // miniatura: anda o mesmo tanto que o ponteiro andou no chão; quem vem de fora: a célula sob o ponteiro
+      const x = p.pos ? p.pos.x + Math.round((ate.x - pegaChao.current.x) / CELULA) : Math.floor(ate.x / CELULA)
+      const y = p.pos ? p.pos.y + Math.round((ate.y - pegaChao.current.y) / CELULA) : Math.floor(ate.y / CELULA)
+      return x < 0 || y < 0 || x >= mapa.largura || y >= mapa.altura ? null : { x, y, ...p.tamanho }
+    }
     const r = el.getBoundingClientRect()
-    const x = Math.floor((ini.clientX + e.delta.x - r.left) / CELULA)
-    const y = Math.floor((ini.clientY + e.delta.y - r.top) / CELULA)
+    const x = Math.floor((px - r.left) / CELULA)
+    const y = Math.floor((py - r.top) / CELULA)
     if (x < 0 || y < 0 || x >= mapa.largura || y >= mapa.altura) return null
     return { x: x - pega.current.x, y: y - pega.current.y, ...p.tamanho }
   }
@@ -414,7 +463,11 @@ export function Mapa({
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 className="font-bold">Mapa da cena{mapa && <span className="ml-2 text-xs font-normal text-muted-foreground">{mapa.largura} × {mapa.altura}</span>}</h2>
         {mapa && (
-          <div className="flex flex-wrap gap-1.5">
+          <div className="flex flex-wrap items-center gap-1.5">
+            {!editando && (
+              <Segmentado rotulo="Vista" opcoes={[['2d', '2D'], ['2.5d', '2.5D']]} valor={vista}
+                onChange={(v) => { setVista(v); localStorage.setItem('mapa-vista', v) }} />
+            )}
             <Button variant={editando ? 'default' : 'outline'} size="sm" onClick={() => (editando ? sairDaEdicao() : setEditando(true))}>
               <PencilRuler /> {editando ? 'Concluir edição' : 'Editar mapa'}
             </Button>
@@ -437,8 +490,9 @@ export function Mapa({
       )}
       {editando && (pendente ? (
         <NomearRet r={pendente} ferramenta={ferramenta} problema={motivo(pendente)} onCancelar={() => setPendente(null)}
-          onCriar={(nome) => {
-            (ferramenta === 'area' ? onCriarArea : onCriarObstaculo)({ nome, ...pendente })
+          onCriar={(nome, paredes) => {
+            if (ferramenta === 'area') onCriarArea({ nome, paredes, ...pendente })
+            else onCriarObstaculo({ nome, ...pendente })
             setPendente(null)
           }} />
       ) : (
@@ -463,11 +517,19 @@ export function Mapa({
         onDragStart={aoIniciar}
         onDragMove={aoMover} onDragEnd={aoSoltar}
         onDragCancel={() => { setArrastando(null); setAlvo(null) }}>
-        {mapa ? (
+        {mapa && inclinada ? (
+          <>
+            <Mapa25D mapa={mapa} obstaculos={obstaculos} pecas={noMapa} celula={CELULA} fundo={fundoDe(mapa)} raiz={grade} chao={chao}
+              previa={alvo && arrastando ? { peca: arrastando, x: alvo.x, y: alvo.y, livre: livre(alvo, arrastando.id) } : null}
+              areas={areas.map((a, i) => ({ ...a, classe: cn(CORES_AREA[i % CORES_AREA.length][0], !mapa.imagem_v && CORES_AREA[i % CORES_AREA.length][1]) }))}
+              vezId={vezId} aberto={aberto} onClicar={alternar} />
+            <p className="text-xs text-muted-foreground">Arraste as miniaturas para mover e clique para abrir o card. Para editar o mapa, use “Editar mapa”.</p>
+          </>
+        ) : mapa ? (
           <Grade mapa={mapa} areas={areas} obstaculos={obstaculos} grade={grade}
             alvo={alvo} alvoLivre={!!alvo && !!arrastando && livre(alvo, arrastando.id)}
             editando={editando} pendente={pendente} motivo={motivo} onDesenhar={setPendente}
-            onExcluirArea={onExcluirArea} onExcluirObstaculo={onExcluirObstaculo}>
+            onExcluirArea={onExcluirArea} onExcluirObstaculo={onExcluirObstaculo} onParedesArea={onParedesArea}>
             {noMapa.map((p) => (
               <Arrastavel key={p.id} p={p} desativado={editando} onClick={() => alternar(p)}
                 className={cn('miniatura z-10 flex items-center justify-center', grande(p) && 'p-1', suaVez(p) && 'da-vez')}
@@ -496,7 +558,8 @@ export function Mapa({
         </ForaDoMapa>
 
         <DragOverlay>
-          {arrastando && (grande(arrastando) ? (
+          {/* na 2.5D, sobre o mapa, quem mostra o destino é a própria miniatura */}
+          {arrastando && !(inclinada && alvo) && (grande(arrastando) ? (
             <div className="p-1" style={{ width: arrastando.tamanho.largura * CELULA, height: arrastando.tamanho.altura * CELULA }}>
               <Icone p={arrastando} className="size-full rounded-2xl text-3xl shadow-xl ring-2 ring-primary" />
             </div>
