@@ -4,6 +4,7 @@ import { Input } from '@/components/ui/input'
 import { useUi } from '@/lib/ui-context'
 import type { ParNomeValor, Status } from '@/lib/types'
 import { patchAt } from '@/lib/utils'
+import { RodaAtributos } from './RodaAtributos'
 
 export function AvisoSemPadrao() {
   const { abrir } = useUi()
@@ -44,16 +45,10 @@ export function StatusValores({ status, onChange }: { status: Status[]; onChange
 
 export function AtributosValores({ atributos, onChange }: { atributos: ParNomeValor[]; onChange: (a: ParNomeValor[]) => void }) {
   return (
-    <section className="space-y-2 rounded-xl border p-3">
+    <section className="flex flex-col gap-2 rounded-xl border p-3">
       <h3 className="text-sm font-semibold">Atributos</h3>
-      <div className="flex flex-wrap justify-around gap-3">
-        {atributos.map((a, i) => (
-          <label key={a.nome} className="flex flex-col items-center gap-1">
-            <Input value={a.valor} aria-label={`${a.nome}: valor`} className="circulo"
-              onChange={(e) => onChange(patchAt(atributos, i, { valor: e.target.value }))} />
-            <span className="font-heading text-sm font-bold">{a.nome}</span>
-          </label>
-        ))}
+      <div className="flex flex-1 items-center">
+        <RodaAtributos atributos={atributos} onChange={onChange} />
       </div>
     </section>
   )

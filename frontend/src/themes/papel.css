@@ -99,7 +99,7 @@
 }
 
 /* valor de atributo circulado à mão */
-input.circulo {
+:is(input, button).circulo {
   width: 4rem;
   height: 4rem;
   padding: 0;
